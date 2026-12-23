@@ -1,0 +1,6 @@
+import sqlite3,sys,json,pathlib
+p=pathlib.Path(sys.argv[1]); c=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True); c.row_factory=sqlite3.Row; c.execute('PRAGMA query_only=ON')
+r=c.execute('SELECT task_id,COUNT(*) n FROM task_attempts GROUP BY task_id HAVING n>3 ORDER BY n DESC').fetchone()
+print('task_with_most_attempt_rows',c.execute('SELECT task_type,status,revision,attempts,max_attempts,error_code FROM tasks WHERE id=?',(r['task_id'],)).fetchone()['task_type'],c.execute('SELECT task_type,status,revision,attempts,max_attempts,error_code FROM tasks WHERE id=?',(r['task_id'],)).fetchone()['status'],c.execute('SELECT task_type,status,revision,attempts,max_attempts,error_code FROM tasks WHERE id=?',(r['task_id'],)).fetchone()['revision'],r['n'])
+print('rows', [dict(x) for x in c.execute('SELECT revision,attempt_no,status,error_code,started_at,finished_at FROM task_attempts WHERE task_id=? ORDER BY id',(r['task_id'],))])
+print('duplicate natural key by task type', list(c.execute('SELECT t.task_type,COUNT(*) pairs FROM (SELECT task_id,revision,attempt_no,COUNT(*) c FROM task_attempts GROUP BY task_id,revision,attempt_no HAVING c>1) d JOIN tasks t ON t.id=d.task_id GROUP BY t.task_type')))

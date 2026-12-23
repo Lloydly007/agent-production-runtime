@@ -1,0 +1,207 @@
+{
+  "application": "simulation-workload",
+  "artifacts": {
+    "blobs_referenced": 40,
+    "effective_outputs": 40,
+    "logical_keys": 40,
+    "reviews_by_gate_verdict": {
+      "checked": {
+        "pass": 40
+      },
+      "independent_review": {
+        "pass": 40
+      }
+    },
+    "reviews_total": 80,
+    "submissions": 40,
+    "versions": 40
+  },
+  "attempts": {
+    "by_error_class": {
+      "rate_limited": 3,
+      "transient": 6
+    },
+    "by_error_code": {
+      "SIM_RATE_LIMIT": 3,
+      "SIM_TRANSIENT": 6
+    },
+    "by_status": {
+      "failed": 9,
+      "succeeded": 120
+    },
+    "retry_rate": 0.0698
+  },
+  "concurrency": {
+    "configured_max_running": 8,
+    "inflight_model_calls_observable": false,
+    "latest_sample": {
+      "active_workers": 0,
+      "awaiting_ingest": 0,
+      "configured_max_running": 8,
+      "db_running": 0,
+      "inflight_model_calls": 0,
+      "ready_pending": 0,
+      "role_running": {},
+      "ts": "2026-12-23T10:23:13.316+00:00",
+      "ts_ms": 1798021393316
+    },
+    "max_active_workers": 3,
+    "max_awaiting_ingest": 8,
+    "max_db_running": 8,
+    "max_inflight_model_calls": 0,
+    "max_ready_pending": 36,
+    "note": "configured cap, DB running, active workers and in-flight model calls are sampled separately; DB running is never substituted for active workers.",
+    "observed_peaks": {
+      "active_workers": 4,
+      "awaiting_ingest": 8,
+      "inflight_model_calls": 0,
+      "updated_at_ms": 1798021393335
+    },
+    "samples": 198
+  },
+  "config_hash": "6c896b18d20807dabf05f323bb35d10b8b7eb869e60072787985b07684aa3a1f",
+  "events_count": 814,
+  "generated_at": "2026-12-23T10:23:13.356+00:00",
+  "generated_at_ms": 1798021393356,
+  "host": null,
+  "integrity": {
+    "blobs_checked": 40,
+    "bytes_checked": 2746,
+    "checked_at_ms": 1798021393386,
+    "corrupt_blobs": [],
+    "database": "D:\\APR\\runs\\simulation-demo\\runtime\\apr.sqlite",
+    "foreign_key_violations": 0,
+    "issues": [],
+    "missing_blobs": [],
+    "ok": true,
+    "size_mismatch_blobs": [],
+    "sqlite_integrity": [
+      "ok"
+    ],
+    "triggers_missing": []
+  },
+  "paused": null,
+  "report_version": 1,
+  "runtime_dir": "D:\\APR\\runs\\simulation-demo\\runtime",
+  "schema_version": "1",
+  "snapshot_mode": "private_file_copy; source DB/WAL/SHM are not opened by SQLite; with an active host this is a point-in-time approximation",
+  "supervisor": null,
+  "tasks": {
+    "attempts_total": 129,
+    "by_role_status": {
+      "checker": {
+        "succeeded": 40
+      },
+      "generator": {
+        "succeeded": 40
+      },
+      "reviewer": {
+        "succeeded": 40
+      }
+    },
+    "by_status": {
+      "succeeded": 120
+    },
+    "by_type_status": {
+      "check": {
+        "succeeded": 40
+      },
+      "generate": {
+        "succeeded": 40
+      },
+      "review": {
+        "succeeded": 40
+      }
+    },
+    "failed_tasks": 0,
+    "rework_rate": 0.0,
+    "rework_tasks_succeeded": 0,
+    "rework_tasks_total": 0,
+    "task_failure_rate": 0.0,
+    "tasks_with_retries": 9,
+    "total": 120
+  },
+  "timings_ms": {
+    "execution": {
+      "avg": 15.33,
+      "max": 50.0,
+      "n": 129,
+      "p50": 9.0,
+      "p95": 43.0
+    },
+    "ingest_latency": {
+      "avg": 414.76,
+      "max": 699.0,
+      "n": 129,
+      "p50": 400.0,
+      "p95": 667.0
+    },
+    "queue_wait_estimate": {
+      "avg": 739.81,
+      "max": 7776.0,
+      "n": 129,
+      "p50": 173.0,
+      "p95": 4259.0
+    },
+    "slot_refill_latency": {
+      "avg": 9.21,
+      "max": 24.0,
+      "n": 19,
+      "p50": 9.0,
+      "p95": 24.0
+    },
+    "workflow_wall_time_observed": {
+      "avg": 10828.0,
+      "max": 10828.0,
+      "n": 1,
+      "p50": 10828.0,
+      "p95": 10828.0
+    }
+  },
+  "usage": {
+    "cost_note": "cost is reported only when a backend marks pricing configured; otherwise null",
+    "effective_outputs_definition": "submissions accepted after all quality gates passed for an exact current artifact version",
+    "estimated": {
+      "agent_starts": 129,
+      "cache_read_tokens": 0,
+      "input_tokens": 3072,
+      "model_calls": 0,
+      "output_tokens": 1956,
+      "rows": 129,
+      "total_tokens": 5028
+    },
+    "estimated_cost_usd": null,
+    "estimated_total_tokens_per_effective_output": 125.7,
+    "reported": {
+      "agent_starts": 0,
+      "cache_read_tokens": 0,
+      "input_tokens": 0,
+      "model_calls": 0,
+      "output_tokens": 0,
+      "rows": 0,
+      "total_tokens": null
+    },
+    "reported_total_tokens_per_effective_output": null,
+    "unavailable": {
+      "agent_starts": null,
+      "cache_read_tokens": null,
+      "input_tokens": null,
+      "model_calls": null,
+      "output_tokens": null,
+      "rows": 0,
+      "total_tokens": null
+    },
+    "wall_seconds_from_usage_rows": 55.413,
+    "worker_seconds_per_effective_output": 1.3853
+  },
+  "workflow_critical_path": {
+    "available": true,
+    "critical_path_dedup_keys": [
+      "sim:gen:017",
+      "sim:check:017:v1",
+      "sim:review:017:v1"
+    ],
+    "definition": "longest dependency chain by cumulative worker execution duration of each task's latest attempt",
+    "total_duration_ms": 70.0
+  }
+}

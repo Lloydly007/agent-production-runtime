@@ -1,0 +1,16 @@
+{
+  "blobs_checked": 6,
+  "bytes_checked": 1296,
+  "checked_at_ms": 1798021377875,
+  "corrupt_blobs": [],
+  "database": "D:\\APR\\runs\\code-demo\\apr.sqlite",
+  "foreign_key_violations": 0,
+  "issues": [],
+  "missing_blobs": [],
+  "ok": true,
+  "size_mismatch_blobs": [],
+  "sqlite_integrity": [
+    "ok"
+  ],
+  "triggers_missing": []
+}

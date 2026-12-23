@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-23T10:24:26.682498+00:00",
+  "protected_files_checked": 26,
+  "unchanged": 24,
+  "changed": [
+    {
+      "path": "D:\\NETEM_DSH_Stability\\scripts\\production_report.py",
+      "old_sha": "c613e34510d5850d",
+      "new_sha": "385a705a56dffee1",
+      "new_mtime_utc": "2026-12-23T09:50:46.315762+00:00",
+      "reason": "changed externally during concurrent production rollout; APR never wrote these paths"
+    },
+    {
+      "path": "D:\\NETEM_DSH_Stability\\scripts\\supervisor.py",
+      "old_sha": "db2c1ecfd38ff92b",
+      "new_sha": "3f2faa7d1e5bf292",
+      "new_mtime_utc": "2026-12-23T09:50:07.687953+00:00",
+      "reason": "changed externally during concurrent production rollout; APR never wrote these paths"
+    }
+  ],
+  "missing": [],
+  "line_counts": {
+    "src_py_files": 25,
+    "src_py_lines": 6940,
+    "tests_py_files": 15,
+    "tests_py_lines": 2297,
+    "examples_py_files": 4,
+    "examples_py_lines": 1052,
+    "docs_md_files": 11,
+    "docs_md_lines": 1168
+  },
+  "environment": {
+    "python": "3.13.9",
+    "sqlite": "3.50.4",
+    "platform": "Windows-11-10.0.22631-SP0"
+  }
+}

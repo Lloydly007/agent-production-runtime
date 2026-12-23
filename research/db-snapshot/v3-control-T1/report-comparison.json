@@ -1,0 +1,60 @@
+{
+  "checkpoint_updatedAt": "2026-12-23T09:45:50.990Z",
+  "checkpoint_capturedAt": "2026-12-23T09:45:45.496Z",
+  "status_generatedAt": "2026-12-23T09:45:43.653Z",
+  "task_counts_exact_match": true,
+  "running_exact_match": true,
+  "rebuildNeeded_exact_match": true,
+  "usage_by_task_type_exact_match": true,
+  "usage_totals_from_db": {
+    "runs": 2736,
+    "modelCalls": 9712.0,
+    "inputTokens": 54630188.0,
+    "outputTokens": 78572343.0,
+    "cacheReadTokens": 1325384704.0,
+    "agentStarts": 2586.0,
+    "totalTokens": 1458587235.0
+  },
+  "status_to_checkpoint_progress_match": {
+    "plannedBatches": true,
+    "generatedBatches": true,
+    "auditedBatches": true,
+    "passedItems": true,
+    "reviseItems": true,
+    "passedProfiles": true,
+    "failedProfiles": true,
+    "invalidVerdicts": true,
+    "usableItems": true,
+    "aiAuditedProfiles": true,
+    "counts_equal": null,
+    "canonical_usable_candidate_quarantined_rejected_total": true
+  },
+  "formal_window_db": {
+    "attempt_rows": 144,
+    "attempt_tasks": 144,
+    "attempt_succeeded": 144,
+    "attempt_non_succeeded": 0,
+    "usage_rows": 144,
+    "model_calls": 676.0,
+    "input_tokens": 3697783.0,
+    "output_tokens": 7010752.0,
+    "cache_read_tokens": 46577792.0,
+    "agent_starts": 144.0
+  },
+  "formal_window_report_match": {
+    "model_calls_676": true,
+    "input_3697783": true,
+    "output_7010752": true,
+    "cache_46577792": true,
+    "agent_starts_144": true,
+    "usage_rows_144": true,
+    "attempts_succeeded_144": true
+  },
+  "report_cumulative_usage_arithmetic": {
+    "input": 54630188,
+    "output": 78572343,
+    "cache": 1325384704,
+    "sum": 1458587235,
+    "report_total": 1458587235
+  }
+}

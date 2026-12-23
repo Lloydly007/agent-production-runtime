@@ -1,0 +1,3 @@
+import sqlite3,pathlib,sys,json
+p=pathlib.Path(sys.argv[1]); c=sqlite3.connect(p.as_uri()+'?mode=ro',uri=True); c.execute('PRAGMA query_only=ON')
+print(json.dumps({'runs_status':dict(c.execute('SELECT status,COUNT(*) FROM runs GROUP BY status')),'runs_started_range':c.execute('SELECT MIN(started_at),MAX(started_at) FROM runs').fetchone(),'runs_finished_range':c.execute('SELECT MIN(finished_at),MAX(finished_at) FROM runs').fetchone(),'stage_cache_status':dict(c.execute('SELECT status,COUNT(*) FROM stage_cache GROUP BY status')),'stage_cache_updated_range':c.execute('SELECT MIN(updated_at),MAX(updated_at) FROM stage_cache').fetchone(),'distinct_commands':c.execute('SELECT COUNT(DISTINCT command) FROM runs').fetchone()[0]},ensure_ascii=False,indent=2))

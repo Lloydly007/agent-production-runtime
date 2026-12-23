@@ -1,0 +1,41 @@
+{
+  "probe": "DSHHeadlessBackend + real installed DSH headless CLI, isolated HOME/DSH_HOME, no copied credentials",
+  "at": "2026-12-23T10:24:26.538+00:00",
+  "task_status": "failed",
+  "attempts": 1,
+  "error_code": "MISSING_CREDENTIAL",
+  "error_class": "permanent",
+  "error_message": "llm-deepseek: no API key for provider route \"deepseek-official\"; store DEEPSEEK_API_KEY through the credentials service (the web Models page writes it), or export DEEPSEEK_API_KEY in the launching environment",
+  "session_id_captured": "session-8b4da035-e436-4911-b082-db582a8c181e",
+  "cli_exit_code": 1,
+  "credential_missing": true,
+  "usage_sources": [
+    "unavailable"
+  ],
+  "model_tokens_fabricated": false,
+  "runtime_summary": {
+    "host_id": "host-24732-8e78e7",
+    "worker_id": "host-24732-8e78e7:24732",
+    "label": null,
+    "reason": "idle",
+    "started_at_ms": 1798021463977,
+    "ended_at_ms": 1798021466513,
+    "wall_ms": 2536,
+    "loops": 52,
+    "tasks_claimed": 1,
+    "tasks_succeeded": 0,
+    "attempts_failed": 1,
+    "recovered_from_outbox": 0,
+    "remaining_active": 0,
+    "last_blocked_reason": "queue:empty",
+    "config_hash": "825a6099f8b9c54999ef370fcb911ef061432d5ed9af9e2366729e778f438ab9",
+    "workflow_id": "echo-test",
+    "observed_peaks": {
+      "active_workers": 1,
+      "awaiting_ingest": 1,
+      "inflight_model_calls": 0
+    }
+  },
+  "real_model_inference_completed": false,
+  "note": "A clean failure with MISSING_CREDENTIAL verifies real CLI launch, event/session capture, sandboxed environment and honest error handling; it does not verify a long real-model production run."
+}

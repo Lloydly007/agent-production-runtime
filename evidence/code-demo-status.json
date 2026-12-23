@@ -1,0 +1,77 @@
+{
+  "artifact_versions": 6,
+  "configured_max_running": 4,
+  "controller_lock_marker_exists": true,
+  "db_path": "D:\\APR\\runs\\code-demo\\apr.sqlite",
+  "host": {
+    "active_workers": 0,
+    "drain_reason": null,
+    "epoch": "run",
+    "error": null,
+    "exit_code": 0,
+    "host_id": "host-12088-1eae43",
+    "label": "run",
+    "phase": "DONE",
+    "pid": 12088,
+    "summary": {
+      "attempts_failed": 0,
+      "config_hash": "c2e58133bda1b72bda4f96ceecd66f5929de48a3ff2984bf808c6c498fea8a72",
+      "ended_at_ms": 1798021376970,
+      "host_id": "host-12088-1eae43",
+      "label": "run",
+      "last_blocked_reason": "queue:empty",
+      "loops": 51,
+      "observed_peaks": {
+        "active_workers": 2,
+        "awaiting_ingest": 1,
+        "inflight_model_calls": 0
+      },
+      "reason": "idle",
+      "recovered_from_outbox": 0,
+      "remaining_active": 0,
+      "started_at_ms": 1798021374373,
+      "tasks_claimed": 7,
+      "tasks_succeeded": 7,
+      "wall_ms": 2597,
+      "worker_id": "host-12088-1eae43:12088",
+      "workflow_id": "code-repo-ops-demo"
+    },
+    "updated_at_ms": 1798021376980
+  },
+  "initialized": true,
+  "latest_sample": {
+    "active_workers": 0,
+    "awaiting_ingest": 0,
+    "configured_max_running": 4,
+    "db_running": 0,
+    "inflight_model_calls": 0,
+    "ready_pending": 0,
+    "role_running": {},
+    "ts_ms": 1798021376954
+  },
+  "paused": null,
+  "reviews": 2,
+  "runtime_dir": "D:\\APR\\runs\\code-demo",
+  "submissions": 1,
+  "supervisor": null,
+  "task_counts": {
+    "succeeded": 7
+  },
+  "task_counts_by_role": {
+    "analyst": {
+      "succeeded": 3
+    },
+    "patcher": {
+      "succeeded": 1
+    },
+    "planner": {
+      "succeeded": 1
+    },
+    "reviewer": {
+      "succeeded": 1
+    },
+    "verifier": {
+      "succeeded": 1
+    }
+  }
+}

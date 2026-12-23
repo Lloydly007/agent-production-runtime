@@ -1,0 +1,327 @@
+{
+  "formal_start_utc": "2026-12-23T08:16:42.533Z",
+  "snapshot_time_utc": "2026-12-23T09:47:46.331Z",
+  "revised_task": [
+    {
+      "task_type": "research_repair",
+      "status": "failed",
+      "revision": 3,
+      "attempts": 1,
+      "max_attempts": 3,
+      "error_code": "ABANDONED",
+      "lease_token_populated": 1,
+      "lease_owner_populated": 1,
+      "lease_expires_at": "2026-12-22T04:44:43.353Z",
+      "created_at": "2026-12-22T04:07:46.269Z",
+      "updated_at": "2026-12-22T04:19:19.775Z",
+      "completed_at": "2026-12-22T04:19:19.775Z"
+    }
+  ],
+  "revised_task_attempt_rows": [
+    {
+      "revision": 1,
+      "attempt_no": 1,
+      "status": "succeeded",
+      "error_code": null,
+      "started_at": "2026-12-22T04:07:51.307Z",
+      "finished_at": "2026-12-22T04:14:15.359Z"
+    },
+    {
+      "revision": 2,
+      "attempt_no": 1,
+      "status": "succeeded",
+      "error_code": null,
+      "started_at": "2026-12-22T04:08:40.501Z",
+      "finished_at": "2026-12-22T04:14:15.359Z"
+    },
+    {
+      "revision": 3,
+      "attempt_no": 1,
+      "status": "running",
+      "error_code": null,
+      "started_at": "2026-12-22T04:14:43.353Z",
+      "finished_at": null
+    }
+  ],
+  "task_id_mismatch_by_type": {
+    "preflight": 4
+  },
+  "latest_attempt_mismatch_detail": [
+    {
+      "task_type": "research_repair",
+      "task_status": "failed",
+      "attempt_status": "running",
+      "in_formal_window": 0,
+      "before_formal_window": 1
+    },
+    {
+      "task_type": "audit",
+      "task_status": "succeeded",
+      "attempt_status": "failed_retryable",
+      "in_formal_window": 0,
+      "before_formal_window": 5
+    },
+    {
+      "task_type": "blind",
+      "task_status": "succeeded",
+      "attempt_status": "failed_retryable",
+      "in_formal_window": 0,
+      "before_formal_window": 5
+    },
+    {
+      "task_type": "fix_batch",
+      "task_status": "succeeded",
+      "attempt_status": "failed_retryable",
+      "in_formal_window": 0,
+      "before_formal_window": 1
+    },
+    {
+      "task_type": "generate",
+      "task_status": "succeeded",
+      "attempt_status": "failed",
+      "in_formal_window": 0,
+      "before_formal_window": 1
+    },
+    {
+      "task_type": "generate",
+      "task_status": "succeeded",
+      "attempt_status": "timed_out",
+      "in_formal_window": 0,
+      "before_formal_window": 1
+    },
+    {
+      "task_type": "preflight",
+      "task_status": "succeeded",
+      "attempt_status": "failed_retryable",
+      "in_formal_window": 0,
+      "before_formal_window": 6
+    },
+    {
+      "task_type": "repair",
+      "task_status": "succeeded",
+      "attempt_status": "failed",
+      "in_formal_window": 0,
+      "before_formal_window": 3
+    },
+    {
+      "task_type": "repair",
+      "task_status": "succeeded",
+      "attempt_status": "failed_retryable",
+      "in_formal_window": 0,
+      "before_formal_window": 5
+    },
+    {
+      "task_type": "research_repair",
+      "task_status": "succeeded",
+      "attempt_status": "failed",
+      "in_formal_window": 0,
+      "before_formal_window": 1
+    },
+    {
+      "task_type": "revise_blind",
+      "task_status": "succeeded",
+      "attempt_status": "failed_retryable",
+      "in_formal_window": 0,
+      "before_formal_window": 5
+    }
+  ],
+  "succeeded_tasks_without_artifacts": 0,
+  "succeeded_tasks_latest_attempt_succeeded": 2432,
+  "artifact_mismatch_rows": [
+    {
+      "task_type": "research_repair",
+      "status": "failed",
+      "revision_relation": "old_task_revision",
+      "rows_count": 2
+    }
+  ],
+  "artifact_rows_succeeded_task_current_revision": 4340,
+  "artifact_verified_equal_completed_for_succeeded": 4340,
+  "failed_under_max_by_error": [
+    {
+      "error_code": "CHECK_FAILED",
+      "attempts": 1,
+      "n": 20
+    },
+    {
+      "error_code": "ABANDONED",
+      "attempts": 1,
+      "n": 11
+    },
+    {
+      "error_code": "SUPERSEDED",
+      "attempts": 2,
+      "n": 3
+    },
+    {
+      "error_code": "CHECK_FAILED",
+      "attempts": 2,
+      "n": 2
+    }
+  ],
+  "attempt_natural_key": {
+    "rows": 2739,
+    "distinct_task_revision_attemptno": 2729,
+    "multiplicity_distribution": {
+      "1": 2719,
+      "2": 10
+    }
+  },
+  "usage_duplicates": {
+    "distinct_attempt_pairs": 2680,
+    "rows": 2736,
+    "pair_multiplicity_distribution": {
+      "2": 48,
+      "3": 4
+    },
+    "duplicate_pair_count": 52,
+    "extra_rows_above_one_per_pair": 56,
+    "duplicate_pairs_by_task_type": {
+      "preflight": 14,
+      "generate": 11,
+      "repair": 10,
+      "revise_blind": 5,
+      "blind": 5,
+      "audit": 5,
+      "research_repair": 1,
+      "fix_batch": 1
+    },
+    "duplicate_pairs_time_range": [
+      "2026-12-22T03:59:04.618Z",
+      "2026-12-23T06:36:48.976Z"
+    ],
+    "duplicate_pairs_with_varying_values": {
+      "input_tokens": 36,
+      "output_tokens": 36,
+      "cached_input_tokens": 36,
+      "model_calls": 36,
+      "agent_starts": 36
+    },
+    "totals_all_rows_vs_dedup_max_id": {
+      "input_tokens": {
+        "all_rows": 54630188.0,
+        "one_row_per_attempt_pair": 54305366.0,
+        "extra_rows_delta": 324822.0
+      },
+      "output_tokens": {
+        "all_rows": 78572343.0,
+        "one_row_per_attempt_pair": 77735433.0,
+        "extra_rows_delta": 836910.0
+      },
+      "cached_input_tokens": {
+        "all_rows": 1325384704.0,
+        "one_row_per_attempt_pair": 1316812160.0,
+        "extra_rows_delta": 8572544.0
+      },
+      "model_calls": {
+        "all_rows": 9712.0,
+        "one_row_per_attempt_pair": 9622.0,
+        "extra_rows_delta": 90.0
+      },
+      "agent_starts": {
+        "all_rows": 2586.0,
+        "one_row_per_attempt_pair": 2571.0,
+        "extra_rows_delta": 15.0
+      }
+    }
+  },
+  "formal_window_checks": {
+    "attempts_started_in_formal_window": {
+      "rows": 144,
+      "distinct_tasks": 144
+    },
+    "attempts_in_formal_window_by_status": {
+      "succeeded": 144
+    },
+    "attempts_in_formal_window_by_type": {
+      "preflight": 60,
+      "generate": 31,
+      "audit": 18,
+      "blind": 15,
+      "repair": 8,
+      "reaudit": 8,
+      "revise_blind": 4
+    },
+    "attempts_per_task_in_formal_window": {
+      "1": 144
+    },
+    "succeeded_attempts_per_task_in_formal_window_gt1": 0,
+    "attempts_in_formal_window_error_codes": {
+      "(null)": 144
+    },
+    "tasks_updated_in_formal_window": {
+      "rows": 276,
+      "by_status": {
+        "pending": 132,
+        "succeeded": 144
+      },
+      "by_type_status": {
+        "audit|succeeded": 18,
+        "blind|pending": 3,
+        "blind|succeeded": 15,
+        "generate|succeeded": 31,
+        "preflight|pending": 121,
+        "preflight|succeeded": 60,
+        "reaudit|pending": 4,
+        "reaudit|succeeded": 8,
+        "repair|succeeded": 8,
+        "revise_blind|pending": 4,
+        "revise_blind|succeeded": 4
+      }
+    },
+    "tasks_completed_in_formal_window": {
+      "rows": 144,
+      "by_status": {
+        "succeeded": 144
+      },
+      "by_type_status": {
+        "audit|succeeded": 18,
+        "blind|succeeded": 15,
+        "generate|succeeded": 31,
+        "preflight|succeeded": 60,
+        "reaudit|succeeded": 8,
+        "repair|succeeded": 8,
+        "revise_blind|succeeded": 4
+      }
+    },
+    "tasks_created_in_formal_window_by_type_status": {
+      "audit|succeeded": 15,
+      "blind|pending": 3,
+      "blind|succeeded": 12,
+      "generate|succeeded": 31,
+      "preflight|pending": 121,
+      "reaudit|pending": 4,
+      "reaudit|succeeded": 1,
+      "repair|succeeded": 8,
+      "revise_blind|pending": 4,
+      "revise_blind|succeeded": 3
+    },
+    "usage_in_formal_window": {
+      "rows": 144,
+      "by_source": {
+        "provider-reported": 144
+      },
+      "totals": {
+        "input_tokens": 3697783.0,
+        "output_tokens": 7010752.0,
+        "cached_input_tokens": 46577792.0,
+        "model_calls": 676.0,
+        "agent_starts": 144.0
+      }
+    },
+    "artifacts_in_formal_window": {
+      "rows": 284,
+      "distinct_tasks": 144,
+      "by_type": {
+        "generate": 121,
+        "preflight": 90,
+        "audit": 18,
+        "repair": 16,
+        "reaudit": 16,
+        "blind": 15,
+        "revise_blind": 8
+      }
+    },
+    "succeeded_with_latest_attempt_not_succeeded_in_window": 0
+  }
+}

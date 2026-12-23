@@ -1,0 +1,261 @@
+{
+  "application": "research-report-demo",
+  "artifacts": {
+    "blobs_referenced": 8,
+    "effective_outputs": 1,
+    "logical_keys": 7,
+    "reviews_by_gate_verdict": {
+      "evidence_verified": {
+        "pass": 4
+      },
+      "independent_review": {
+        "pass": 1,
+        "revise": 1
+      }
+    },
+    "reviews_total": 6,
+    "submissions": 1,
+    "versions": 8
+  },
+  "attempts": {
+    "by_error_class": {},
+    "by_error_code": {},
+    "by_status": {
+      "succeeded": 14
+    },
+    "retry_rate": 0.0
+  },
+  "concurrency": {
+    "configured_max_running": 4,
+    "inflight_model_calls_observable": false,
+    "latest_sample": {
+      "active_workers": 0,
+      "awaiting_ingest": 0,
+      "configured_max_running": 4,
+      "db_running": 0,
+      "inflight_model_calls": 0,
+      "ready_pending": 0,
+      "role_running": {},
+      "ts": "2026-12-23T10:23:00.383+00:00",
+      "ts_ms": 1798021380383
+    },
+    "max_active_workers": 1,
+    "max_awaiting_ingest": 2,
+    "max_db_running": 1,
+    "max_inflight_model_calls": 0,
+    "max_ready_pending": 3,
+    "note": "configured cap, DB running, active workers and in-flight model calls are sampled separately; DB running is never substituted for active workers.",
+    "observed_peaks": {
+      "active_workers": 1,
+      "awaiting_ingest": 3,
+      "inflight_model_calls": 0,
+      "updated_at_ms": 1798021380399
+    },
+    "samples": 16
+  },
+  "config_hash": "e435fc382f1e803a1d97dcb3e8608d6622f737227baf4da2dd6fcecb4289a4de",
+  "events_count": 87,
+  "generated_at": "2026-12-23T10:23:00.854+00:00",
+  "generated_at_ms": 1798021380854,
+  "host": {
+    "active_workers": 0,
+    "drain_reason": null,
+    "epoch": "run",
+    "error": null,
+    "exit_code": 0,
+    "host_id": "host-21040-783257",
+    "label": "run",
+    "phase": "DONE",
+    "pid": 21040,
+    "summary": {
+      "attempts_failed": 0,
+      "config_hash": "e435fc382f1e803a1d97dcb3e8608d6622f737227baf4da2dd6fcecb4289a4de",
+      "ended_at_ms": 1798021380399,
+      "host_id": "host-21040-783257",
+      "label": "run",
+      "last_blocked_reason": "queue:empty",
+      "loops": 33,
+      "observed_peaks": {
+        "active_workers": 1,
+        "awaiting_ingest": 3,
+        "inflight_model_calls": 0
+      },
+      "reason": "idle",
+      "recovered_from_outbox": 0,
+      "remaining_active": 0,
+      "started_at_ms": 1798021378360,
+      "tasks_claimed": 14,
+      "tasks_succeeded": 14,
+      "wall_ms": 2039,
+      "worker_id": "host-21040-783257:21040",
+      "workflow_id": "research-report-demo"
+    },
+    "updated_at_ms": 1798021380409
+  },
+  "integrity": {
+    "blobs_checked": 8,
+    "bytes_checked": 9336,
+    "checked_at_ms": 1798021380861,
+    "corrupt_blobs": [],
+    "database": "D:\\APR\\runs\\research-demo\\apr.sqlite",
+    "foreign_key_violations": 0,
+    "issues": [],
+    "missing_blobs": [],
+    "ok": true,
+    "size_mismatch_blobs": [],
+    "sqlite_integrity": [
+      "ok"
+    ],
+    "triggers_missing": []
+  },
+  "paused": null,
+  "report_version": 1,
+  "runtime_dir": "D:\\APR\\runs\\research-demo",
+  "schema_version": "1",
+  "snapshot_mode": "private_file_copy; source DB/WAL/SHM are not opened by SQLite; with an active host this is a point-in-time approximation",
+  "supervisor": null,
+  "tasks": {
+    "attempts_total": 14,
+    "by_role_status": {
+      "analyst": {
+        "succeeded": 1
+      },
+      "planner": {
+        "succeeded": 1
+      },
+      "researcher": {
+        "succeeded": 4
+      },
+      "reviewer": {
+        "succeeded": 2
+      },
+      "verifier": {
+        "succeeded": 4
+      },
+      "writer": {
+        "succeeded": 2
+      }
+    },
+    "by_status": {
+      "succeeded": 14
+    },
+    "by_type_status": {
+      "analyze_evidence": {
+        "succeeded": 1
+      },
+      "collect_source": {
+        "succeeded": 4
+      },
+      "research_plan": {
+        "succeeded": 1
+      },
+      "review_report": {
+        "succeeded": 2
+      },
+      "revise_report": {
+        "succeeded": 1
+      },
+      "synthesize_report": {
+        "succeeded": 1
+      },
+      "verify_evidence": {
+        "succeeded": 4
+      }
+    },
+    "failed_tasks": 0,
+    "rework_rate": 0.0714,
+    "rework_tasks_succeeded": 1,
+    "rework_tasks_total": 1,
+    "task_failure_rate": 0.0,
+    "tasks_with_retries": 0,
+    "total": 14
+  },
+  "timings_ms": {
+    "execution": {
+      "avg": 6.21,
+      "max": 14.0,
+      "n": 14,
+      "p50": 6.0,
+      "p95": 14.0
+    },
+    "ingest_latency": {
+      "avg": 36.71,
+      "max": 53.0,
+      "n": 14,
+      "p50": 38.0,
+      "p95": 53.0
+    },
+    "queue_wait_estimate": {
+      "avg": 46.71,
+      "max": 127.0,
+      "n": 14,
+      "p50": 27.0,
+      "p95": 127.0
+    },
+    "slot_refill_latency": {
+      "avg": 9.33,
+      "max": 10.0,
+      "n": 3,
+      "p50": 9.0,
+      "p95": 10.0
+    },
+    "workflow_wall_time_observed": {
+      "avg": 1157.0,
+      "max": 1157.0,
+      "n": 1,
+      "p50": 1157.0,
+      "p95": 1157.0
+    }
+  },
+  "usage": {
+    "cost_note": "cost is reported only when a backend marks pricing configured; otherwise null",
+    "effective_outputs_definition": "submissions accepted after all quality gates passed for an exact current artifact version",
+    "estimated": {
+      "agent_starts": 14,
+      "cache_read_tokens": 0,
+      "input_tokens": 1770,
+      "model_calls": 0,
+      "output_tokens": 1030,
+      "rows": 14,
+      "total_tokens": 2800
+    },
+    "estimated_cost_usd": null,
+    "estimated_total_tokens_per_effective_output": 2800.0,
+    "reported": {
+      "agent_starts": 0,
+      "cache_read_tokens": 0,
+      "input_tokens": 0,
+      "model_calls": 0,
+      "output_tokens": 0,
+      "rows": 0,
+      "total_tokens": null
+    },
+    "reported_total_tokens_per_effective_output": null,
+    "unavailable": {
+      "agent_starts": null,
+      "cache_read_tokens": null,
+      "input_tokens": null,
+      "model_calls": null,
+      "output_tokens": null,
+      "rows": 0,
+      "total_tokens": null
+    },
+    "wall_seconds_from_usage_rows": 0.589,
+    "worker_seconds_per_effective_output": 0.589
+  },
+  "workflow_critical_path": {
+    "available": true,
+    "critical_path_dedup_keys": [
+      "research:plan",
+      "research:collect:evapotranspiration",
+      "research:verify:evapotranspiration:v1",
+      "research:analyze",
+      "research:report:v1",
+      "research:review:v1",
+      "research:revise:v1",
+      "research:review:v2"
+    ],
+    "definition": "longest dependency chain by cumulative worker execution duration of each task's latest attempt",
+    "total_duration_ms": 59.0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "active_workers": 0,
+  "drain_reason": null,
+  "epoch": "run",
+  "error": null,
+  "exit_code": 0,
+  "host_id": "host-23892-d93ad3",
+  "label": "run",
+  "phase": "DONE",
+  "pid": 23892,
+  "summary": {
+    "attempts_failed": 0,
+    "config_hash": "54ca69e0d11a602bf5040eb608b1d3f234dee3b617339b107e519ccc2f854632",
+    "ended_at_ms": 1798021372887,
+    "host_id": "host-23892-d93ad3",
+    "label": "run",
+    "last_blocked_reason": "queue:empty",
+    "loops": 23,
+    "observed_peaks": {
+      "active_workers": 1,
+      "awaiting_ingest": 2,
+      "inflight_model_calls": 0
+    },
+    "reason": "idle",
+    "recovered_from_outbox": 0,
+    "remaining_active": 0,
+    "started_at_ms": 1798021371514,
+    "tasks_claimed": 10,
+    "tasks_succeeded": 10,
+    "wall_ms": 1373,
+    "worker_id": "host-23892-d93ad3:23892",
+    "workflow_id": "knowledge-base-demo"
+  },
+  "updated_at_ms": 1798021372897
+}

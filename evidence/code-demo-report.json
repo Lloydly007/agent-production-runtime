@@ -1,0 +1,248 @@
+{
+  "application": "code-repo-ops-demo",
+  "artifacts": {
+    "blobs_referenced": 6,
+    "effective_outputs": 1,
+    "logical_keys": 6,
+    "reviews_by_gate_verdict": {
+      "independent_review": {
+        "pass": 1
+      },
+      "tests_passed": {
+        "pass": 1
+      }
+    },
+    "reviews_total": 2,
+    "submissions": 1,
+    "versions": 6
+  },
+  "attempts": {
+    "by_error_class": {},
+    "by_error_code": {},
+    "by_status": {
+      "succeeded": 7
+    },
+    "retry_rate": 0.0
+  },
+  "concurrency": {
+    "configured_max_running": 4,
+    "inflight_model_calls_observable": false,
+    "latest_sample": {
+      "active_workers": 0,
+      "awaiting_ingest": 0,
+      "configured_max_running": 4,
+      "db_running": 0,
+      "inflight_model_calls": 0,
+      "ready_pending": 0,
+      "role_running": {},
+      "ts": "2026-12-23T10:22:56.954+00:00",
+      "ts_ms": 1798021376954
+    },
+    "max_active_workers": 2,
+    "max_awaiting_ingest": 0,
+    "max_db_running": 2,
+    "max_inflight_model_calls": 0,
+    "max_ready_pending": 1,
+    "note": "configured cap, DB running, active workers and in-flight model calls are sampled separately; DB running is never substituted for active workers.",
+    "observed_peaks": {
+      "active_workers": 2,
+      "awaiting_ingest": 1,
+      "inflight_model_calls": 0,
+      "updated_at_ms": 1798021376970
+    },
+    "samples": 21
+  },
+  "config_hash": "c2e58133bda1b72bda4f96ceecd66f5929de48a3ff2984bf808c6c498fea8a72",
+  "events_count": 46,
+  "generated_at": "2026-12-23T10:22:57.438+00:00",
+  "generated_at_ms": 1798021377438,
+  "host": {
+    "active_workers": 0,
+    "drain_reason": null,
+    "epoch": "run",
+    "error": null,
+    "exit_code": 0,
+    "host_id": "host-12088-1eae43",
+    "label": "run",
+    "phase": "DONE",
+    "pid": 12088,
+    "summary": {
+      "attempts_failed": 0,
+      "config_hash": "c2e58133bda1b72bda4f96ceecd66f5929de48a3ff2984bf808c6c498fea8a72",
+      "ended_at_ms": 1798021376970,
+      "host_id": "host-12088-1eae43",
+      "label": "run",
+      "last_blocked_reason": "queue:empty",
+      "loops": 51,
+      "observed_peaks": {
+        "active_workers": 2,
+        "awaiting_ingest": 1,
+        "inflight_model_calls": 0
+      },
+      "reason": "idle",
+      "recovered_from_outbox": 0,
+      "remaining_active": 0,
+      "started_at_ms": 1798021374373,
+      "tasks_claimed": 7,
+      "tasks_succeeded": 7,
+      "wall_ms": 2597,
+      "worker_id": "host-12088-1eae43:12088",
+      "workflow_id": "code-repo-ops-demo"
+    },
+    "updated_at_ms": 1798021376980
+  },
+  "integrity": {
+    "blobs_checked": 6,
+    "bytes_checked": 1296,
+    "checked_at_ms": 1798021377443,
+    "corrupt_blobs": [],
+    "database": "D:\\APR\\runs\\code-demo\\apr.sqlite",
+    "foreign_key_violations": 0,
+    "issues": [],
+    "missing_blobs": [],
+    "ok": true,
+    "size_mismatch_blobs": [],
+    "sqlite_integrity": [
+      "ok"
+    ],
+    "triggers_missing": []
+  },
+  "paused": null,
+  "report_version": 1,
+  "runtime_dir": "D:\\APR\\runs\\code-demo",
+  "schema_version": "1",
+  "snapshot_mode": "private_file_copy; source DB/WAL/SHM are not opened by SQLite; with an active host this is a point-in-time approximation",
+  "supervisor": null,
+  "tasks": {
+    "attempts_total": 7,
+    "by_role_status": {
+      "analyst": {
+        "succeeded": 3
+      },
+      "patcher": {
+        "succeeded": 1
+      },
+      "planner": {
+        "succeeded": 1
+      },
+      "reviewer": {
+        "succeeded": 1
+      },
+      "verifier": {
+        "succeeded": 1
+      }
+    },
+    "by_status": {
+      "succeeded": 7
+    },
+    "by_type_status": {
+      "analyze_file": {
+        "succeeded": 3
+      },
+      "propose_patch": {
+        "succeeded": 1
+      },
+      "review_patch": {
+        "succeeded": 1
+      },
+      "split_repo": {
+        "succeeded": 1
+      },
+      "test_patch": {
+        "succeeded": 1
+      }
+    },
+    "failed_tasks": 0,
+    "rework_rate": 0.0,
+    "rework_tasks_succeeded": 0,
+    "rework_tasks_total": 0,
+    "task_failure_rate": 0.0,
+    "tasks_with_retries": 0,
+    "total": 7
+  },
+  "timings_ms": {
+    "execution": {
+      "avg": 193.57,
+      "max": 298.0,
+      "n": 7,
+      "p50": 176.0,
+      "p95": 298.0
+    },
+    "ingest_latency": {
+      "avg": 35.71,
+      "max": 56.0,
+      "n": 7,
+      "p50": 37.0,
+      "p95": 56.0
+    },
+    "queue_wait_estimate": {
+      "avg": 51.71,
+      "max": 247.0,
+      "n": 7,
+      "p50": 18.0,
+      "p95": 247.0
+    },
+    "slot_refill_latency": {
+      "avg": 9.0,
+      "max": 9.0,
+      "n": 1,
+      "p50": 9.0,
+      "p95": 9.0
+    },
+    "workflow_wall_time_observed": {
+      "avg": 1736.0,
+      "max": 1736.0,
+      "n": 1,
+      "p50": 1736.0,
+      "p95": 1736.0
+    }
+  },
+  "usage": {
+    "cost_note": "cost is reported only when a backend marks pricing configured; otherwise null",
+    "effective_outputs_definition": "submissions accepted after all quality gates passed for an exact current artifact version",
+    "estimated": {
+      "agent_starts": 7,
+      "cache_read_tokens": 0,
+      "input_tokens": 570,
+      "model_calls": 0,
+      "output_tokens": 335,
+      "rows": 7,
+      "total_tokens": 905
+    },
+    "estimated_cost_usd": null,
+    "estimated_total_tokens_per_effective_output": 905.0,
+    "reported": {
+      "agent_starts": 0,
+      "cache_read_tokens": 0,
+      "input_tokens": 0,
+      "model_calls": 0,
+      "output_tokens": 0,
+      "rows": 0,
+      "total_tokens": null
+    },
+    "reported_total_tokens_per_effective_output": null,
+    "unavailable": {
+      "agent_starts": null,
+      "cache_read_tokens": null,
+      "input_tokens": null,
+      "model_calls": null,
+      "output_tokens": null,
+      "rows": 0,
+      "total_tokens": null
+    },
+    "wall_seconds_from_usage_rows": 1.604,
+    "worker_seconds_per_effective_output": 1.604
+  },
+  "workflow_critical_path": {
+    "available": true,
+    "critical_path_dedup_keys": [
+      "repo:split",
+      "repo:analyze:README.md",
+      "repo:patch:propose",
+      "repo:test:v1",
+      "repo:review:v1"
+    ],
+    "definition": "longest dependency chain by cumulative worker execution duration of each task's latest attempt",
+    "total_duration_ms": 1001.0
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "capturedAt": "2026-12-23T09:46:57.0043152Z",
+  "protectedRoots": [
+    "D:\\桌面\\考研英语",
+    "D:\\NETEM_DSH_Stability"
+  ],
+  "note": "Read-only baseline of source and runbook files. Live production DB/report files are intentionally excluded from immutability checks because legitimate production writes to them.",
+  "files": [
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\ai.test.ts",
+      "length": 88597,
+      "mtimeUtc": "2026-12-21T17:58:36.1183646Z",
+      "sha256": "5cf2d417c034af4d9a489bd2ecbaa05b43a59730b0af1035ac30cef1fa0c947b"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\cli.ts",
+      "length": 8890,
+      "mtimeUtc": "2026-12-21T15:29:19.0442741Z",
+      "sha256": "44eeecf95215b02d1ab14e13c8397af6d1fad398bd3e30dda036ea4b8697a48e"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\grader.ts",
+      "length": 24683,
+      "mtimeUtc": "2026-12-21T15:32:36.5586871Z",
+      "sha256": "1bd073c33c8a55372bfd77f052dcf2806d30c1424b00c6954bb2f800efa339c2"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\hybrid-grader.test.ts",
+      "length": 5786,
+      "mtimeUtc": "2026-12-21T18:59:05.3099470Z",
+      "sha256": "e9e283548a6c93bc934780a85f0bd77f69e08edc121da517578d355f533807f8"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\hybrid-grader.ts",
+      "length": 18543,
+      "mtimeUtc": "2026-12-21T19:26:43.4883951Z",
+      "sha256": "11098be389c703aedef0c87b4e74e17cdeea11766f1e3d7f80a46d3770d7e82c"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\index.ts",
+      "length": 182,
+      "mtimeUtc": "2026-12-21T17:39:09.1779268Z",
+      "sha256": "a5aee8114a020b116fc60fca7896ab27d7a6d7bcc0f3447dd67e20977b362540"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\production-tasks.test.ts",
+      "length": 5047,
+      "mtimeUtc": "2026-12-21T17:56:41.1520005Z",
+      "sha256": "357a173239d8807e2c96cea96b998ec4686e1ef4454c84c6177eb4c81bf6f3df"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\providers.ts",
+      "length": 28676,
+      "mtimeUtc": "2026-12-21T15:27:30.7387692Z",
+      "sha256": "a10214c80654d749ce7575f86ef227db5ff6a37ed87f52a72c353bb4fd90f583"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\runner.ts",
+      "length": 49021,
+      "mtimeUtc": "2026-12-21T17:38:08.7351700Z",
+      "sha256": "5e6230e22ca831c6d1320a8747e5081cef5c5ffc28b373a3420309a5dbf10643"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\tasks.ts",
+      "length": 64010,
+      "mtimeUtc": "2026-12-21T17:56:34.0312004Z",
+      "sha256": "3d802bf76deaf0de8b70ec3abebad7d73025e516d44ede8861b7b047ff2b2f0d"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\ai\\src\\types.ts",
+      "length": 12912,
+      "mtimeUtc": "2026-12-21T17:38:08.7311691Z",
+      "sha256": "52c1d22e3565cd2ced5e30fbd176b083946044f46f8dc679ce2470afa8c87117"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\batch.ts",
+      "length": 5598,
+      "mtimeUtc": "2026-12-21T17:37:09.9993413Z",
+      "sha256": "4f081406994587763540648bbb214ca52e353cdd5e7915ba5460b4263ddeb031"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\context.ts",
+      "length": 7235,
+      "mtimeUtc": "2026-12-21T17:57:57.2518756Z",
+      "sha256": "370e05e9c9841f12a5aa00ba374bd190af542537737b909807857da6a69a2bed"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\incremental.ts",
+      "length": 5669,
+      "mtimeUtc": "2026-12-21T17:38:43.1463610Z",
+      "sha256": "3504e8a461ce0d728a4fffa605ebbd6b92adf4e20bd33bc45bf3a79740f34260"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\index.ts",
+      "length": 239,
+      "mtimeUtc": "2026-12-21T17:57:41.6765519Z",
+      "sha256": "9e4dfdb680b558a94a61cde82acb2d3302372f8ae47de1b45549e1ae9894e9cf"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\patch.ts",
+      "length": 3580,
+      "mtimeUtc": "2026-12-21T17:57:41.6735530Z",
+      "sha256": "a54218c304d3f00db47aafa8f459ce87711021776866ca34ab00092cc1900559"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\production.test.ts",
+      "length": 17908,
+      "mtimeUtc": "2026-12-21T17:58:10.6089376Z",
+      "sha256": "fa4d080cb4f4600b425b2b40e20930a9435158edf23e1c16883811ee306cd99d"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\routing.ts",
+      "length": 2260,
+      "mtimeUtc": "2026-12-21T17:37:10.0013414Z",
+      "sha256": "c84353ba32558f49d35cb60d505907debfd66c0c97e7faefa6b137cd628b856e"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\scheduler.ts",
+      "length": 34782,
+      "mtimeUtc": "2026-12-21T17:54:36.4497971Z",
+      "sha256": "3fc3e7d4b863b90e42b3eb13278b4f46257323a289343687d5e8688feb69d5d9"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\types.ts",
+      "length": 3495,
+      "mtimeUtc": "2026-12-21T17:37:09.9941480Z",
+      "sha256": "10c2d7a2c857bdc27acac91d2db4b6072ededfeedac20edb59a2e3fe173b2cee"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\packages\\production\\src\\worker.ts",
+      "length": 3496,
+      "mtimeUtc": "2026-12-21T17:56:52.1208250Z",
+      "sha256": "8f3c73724c5fc0082f3caf7cd075525f1a96281e53f589de0cf05b5c98ec7388"
+    },
+    {
+      "path": "D:\\桌面\\考研英语\\scripts\\v3-orchestrator.mjs",
+      "length": 101263,
+      "mtimeUtc": "2026-12-23T06:24:24.4096737Z",
+      "sha256": "5ef1899ed7d36693c79490e4963ae840183024273da6f1746b66409297e11fb1"
+    },
+    {
+      "path": "D:\\NETEM_DSH_Stability\\HANDOFF.md",
+      "length": 7201,
+      "mtimeUtc": "2026-12-23T09:25:42.0629592Z",
+      "sha256": "3732ba6932ee602c471b7ac9c0731fc228a3ca7df47b94f1dfb143d7fb2665e8"
+    },
+    {
+      "path": "D:\\NETEM_DSH_Stability\\RUNBOOK.md",
+      "length": 11636,
+      "mtimeUtc": "2026-12-23T08:30:51.7086418Z",
+      "sha256": "ea335ef886112657e82bc829934229a95c5cbc82c39d0f321e936eede54d260a"
+    },
+    {
+      "path": "D:\\NETEM_DSH_Stability\\scripts\\production_report.py",
+      "length": 84506,
+      "mtimeUtc": "2026-12-23T09:25:20.5558852Z",
+      "sha256": "c613e34510d5850dddb12897041798421e38b359da8b0631e8c468c4f7ea12e5"
+    },
+    {
+      "path": "D:\\NETEM_DSH_Stability\\scripts\\supervisor.py",
+      "length": 36064,
+      "mtimeUtc": "2026-12-23T06:27:40.2120067Z",
+      "sha256": "db2c1ecfd38ff92b390f3e7bb9df28c444bbbd684247305aead0ccb394153380"
+    }
+  ]
+}

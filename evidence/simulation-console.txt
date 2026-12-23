@@ -1,0 +1,61 @@
+{
+  "tasks": 120,
+  "status": {
+    "succeeded": 120
+  },
+  "retried_tasks": 9,
+  "attempt_failure_classes": {
+    "transient": 6,
+    "rate_limited": 3
+  },
+  "submissions": 40,
+  "versions": 40,
+  "reviews": 80,
+  "wall_ms": 11521,
+  "concurrency": {
+    "configured_max_running": 8,
+    "max_active_workers": 3,
+    "max_db_running": 8,
+    "max_awaiting_ingest": 8,
+    "samples": 198
+  },
+  "timings_ms": {
+    "queue_wait_estimate": {
+      "n": 129,
+      "avg": 739.81,
+      "p50": 173.0,
+      "p95": 4259.0,
+      "max": 7776.0
+    },
+    "execution": {
+      "n": 129,
+      "avg": 15.33,
+      "p50": 9.0,
+      "p95": 43.0,
+      "max": 50.0
+    },
+    "ingest_latency": {
+      "n": 129,
+      "avg": 414.76,
+      "p50": 400.0,
+      "p95": 667.0,
+      "max": 699.0
+    },
+    "slot_refill_latency": {
+      "n": 19,
+      "avg": 9.21,
+      "p50": 9.0,
+      "p95": 24.0,
+      "max": 24.0
+    },
+    "workflow_wall_time_observed": {
+      "n": 1,
+      "avg": 10828.0,
+      "p50": 10828.0,
+      "p95": 10828.0,
+      "max": 10828.0
+    }
+  },
+  "verify": true,
+  "events": 814
+}

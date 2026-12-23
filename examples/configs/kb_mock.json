@@ -1,0 +1,50 @@
+{
+  "runtime_dir": "../../runs/kb-demo",
+  "application": "examples.knowledge_base:create_app",
+  "application_config": {
+    "generator_backend": "mock",
+    "reviewer_backend": "mock"
+  },
+  "backends": {
+    "mock": {
+      "type": "mock"
+    }
+  },
+  "default_backend": "mock",
+  "python_paths": [
+    "../.."
+  ],
+  "scheduler": {
+    "max_running": 4,
+    "lease_ms": 5000,
+    "heartbeat_interval_ms": 500,
+    "poll_interval_ms": 25,
+    "role_limits": {
+      "generator": 2,
+      "reviewer": 2
+    },
+    "aging_per_second": 2,
+    "aging_cap": 100,
+    "max_pending": 100
+  },
+  "runtime": {
+    "exit_when_idle": true,
+    "idle_grace_ms": 800,
+    "metrics_interval_ms": 100,
+    "db_busy_retry_ms": 2000,
+    "min_free_disk_mb": 20,
+    "cancel_grace_ms": 1000,
+    "work_retention_hours": 24
+  },
+  "supervisor": {
+    "host_epoch_seconds": 30,
+    "drain_grace_seconds": 5,
+    "max_host_rss_mb": 512,
+    "min_free_disk_mb": 50,
+    "failure_threshold": 2,
+    "restart_backoff_ms": 200,
+    "max_restart_backoff_ms": 2000,
+    "heartbeat_stale_seconds": 10,
+    "stop_on_idle": true
+  }
+}

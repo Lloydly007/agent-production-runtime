@@ -1,0 +1,25 @@
+{
+  "sourceDir": "D:\\桌面\\考研英语\\var\\production",
+  "copiedAt": "2026-12-23T17:47:46.4016922+08:00",
+  "atomic": false,
+  "files": [
+    {
+      "name": "v3-control.sqlite",
+      "length": 6148096,
+      "mtimeUtc": "2026-12-23T09:45:43.7113044Z",
+      "sha256": "2A008132812AF8FDEA262B14FDF16CEEEF8F2548950C202160D95BF500B691AB"
+    },
+    {
+      "name": "v3-control.sqlite-shm",
+      "length": 32768,
+      "mtimeUtc": "2026-12-23T09:47:15.5325810Z",
+      "sha256": "FD4C9FDA9CD3F9AE7C962B0DDF37232294D55580E1AA165AA06129B8549389EB"
+    },
+    {
+      "name": "v3-control.sqlite-wal",
+      "length": 0,
+      "mtimeUtc": "2026-12-23T09:46:33.6249567Z",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  ]
+}

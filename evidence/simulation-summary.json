@@ -1,0 +1,27 @@
+{
+  "config_hash": "6c896b18d20807dabf05f323bb35d10b8b7eb869e60072787985b07684aa3a1f",
+  "run_summary": {
+    "attempts_failed": 9,
+    "client_elapsed_ms": 11529,
+    "config_hash": "6c896b18d20807dabf05f323bb35d10b8b7eb869e60072787985b07684aa3a1f",
+    "ended_at_ms": 1798021393335,
+    "host_id": "host-8956-3ace6e",
+    "label": null,
+    "last_blocked_reason": "queue:empty",
+    "loops": 22,
+    "observed_peaks": {
+      "active_workers": 4,
+      "awaiting_ingest": 8,
+      "inflight_model_calls": 0
+    },
+    "reason": "idle",
+    "recovered_from_outbox": 0,
+    "remaining_active": 0,
+    "started_at_ms": 1798021381814,
+    "tasks_claimed": 129,
+    "tasks_succeeded": 120,
+    "wall_ms": 11521,
+    "worker_id": "host-8956-3ace6e:8956",
+    "workflow_id": "simulation-workload"
+  }
+}

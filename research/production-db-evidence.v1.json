@@ -1,0 +1,1283 @@
+{
+  "schemaVersion": "apr-production-db-evidence/v1",
+  "generatedAt": "2026-12-23T09:52:25.718Z",
+  "scope": "Read-only structure/aggregate audit of copied SQLite files; no production scripts executed; no business row contents exported.",
+  "activeDatabase": {
+    "relativePath": "var/production/v3-control.sqlite",
+    "role": "Current v3 production task queue and control-plane state",
+    "locationEvidence": [
+      "scripts/v3-orchestrator.mjs:21,82 (explicit DB_PATH / ProductionScheduler)",
+      "reports/v3-execution-checkpoint.v1.json:completedIndexSummary",
+      "NETEM_Headless正式持续生产运行报告.md:272"
+    ],
+    "mainBytes": 6148096,
+    "mainMtimeUtc": "2026-12-23T09:45:43.7113044Z",
+    "walBytesAtCopy": 0,
+    "journalMode": "wal"
+  },
+  "candidateDisposition": [
+    {
+      "path": "var/production/v3-control.sqlite",
+      "status": "active queue/control DB",
+      "evidence": "explicit orchestrator DB_PATH; checkpoint task/usage counts match; modified in latest production chunk"
+    },
+    {
+      "path": "var/pipeline.sqlite",
+      "status": "legacy command-run/stage-cache ledger, not task queue",
+      "evidence": "journal=DELETE; tables runs=1351, stage_cache=11; no task/lease schema; touched at 17:45:40 by rebuild"
+    },
+    {
+      "path": "var/production/scheduler.sqlite",
+      "status": "not current",
+      "evidence": "ProductionScheduler default filename only; v3-orchestrator overrides with v3-control; mtime 2026-12-22 02:33:47 +08"
+    },
+    {
+      "path": "var/production/{approach,course,inevitable,l1-profile,l6-cohort}-run.sqlite",
+      "status": "not current",
+      "evidence": "old per-workflow run DBs, mtimes 2026-12-22 01:50–02:35 +08"
+    },
+    {
+      "path": "data/production/*.sqlite",
+      "status": "absent",
+      "evidence": "directory does not exist"
+    },
+    {
+      "path": "var/netem.sqlite",
+      "status": "not current",
+      "evidence": "4,096-byte legacy file, WAL stale since 2026-12-21"
+    }
+  ],
+  "snapshots": {
+    "atomic": false,
+    "note": "Plain file copy of main/WAL/SHM, not SQLite backup API; source size/mtime unchanged across each ~45ms copy window and WAL was 0 bytes. T1 and T2 main SHA-256 identical.",
+    "T1": {
+      "copyWindowLocal": "2026-12-23T17:47:46.3318669+08:00/2026-12-23T17:47:46.3779644+08:00",
+      "mainSha256": "2A008132812AF8FDEA262B14FDF16CEEEF8F2548950C202160D95BF500B691AB",
+      "walSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "walBytes": 0
+    },
+    "T2": {
+      "copyWindowLocal": "2026-12-23T17:49:35.8365020+08:00/2026-12-23T17:49:35.8748758+08:00",
+      "mainSha256": "2A008132812AF8FDEA262B14FDF16CEEEF8F2548950C202160D95BF500B691AB",
+      "walBytes": 0
+    },
+    "T1T2MainEqual": true,
+    "pythonSqliteVersion": "3.50.4",
+    "openedMode": "ro; PRAGMA query_only=ON",
+    "integrity_check": [
+      "ok"
+    ],
+    "quick_check": [
+      "ok"
+    ],
+    "foreign_key_check_count": 0,
+    "pageCount": 1501,
+    "pageSize": 4096,
+    "userVersion": 0,
+    "applicationId": 0
+  },
+  "schema": {
+    "tables": [
+      {
+        "name": "budgets",
+        "columns": [
+          "budget_key",
+          "max_input_tokens",
+          "max_output_tokens",
+          "max_estimated_tokens",
+          "max_cost_usd",
+          "max_model_calls",
+          "max_agent_starts",
+          "max_starts_per_minute",
+          "max_pending",
+          "updated_at"
+        ],
+        "primaryKey": [
+          "budget_key"
+        ]
+      },
+      {
+        "name": "scheduler_meta",
+        "columns": [
+          "key",
+          "value"
+        ],
+        "primaryKey": [
+          "key"
+        ]
+      },
+      {
+        "name": "task_artifacts",
+        "columns": [
+          "task_id",
+          "revision",
+          "path",
+          "sha256",
+          "bytes",
+          "schema_version",
+          "verified_at"
+        ],
+        "primaryKey": [
+          "task_id",
+          "revision",
+          "path"
+        ]
+      },
+      {
+        "name": "task_attempts",
+        "columns": [
+          "id",
+          "task_id",
+          "revision",
+          "attempt_no",
+          "worker_id",
+          "lease_token",
+          "status",
+          "started_at",
+          "finished_at",
+          "error_code",
+          "error_message"
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      },
+      {
+        "name": "task_deps",
+        "columns": [
+          "task_id",
+          "depends_on"
+        ],
+        "primaryKey": [
+          "task_id",
+          "depends_on"
+        ]
+      },
+      {
+        "name": "tasks",
+        "columns": [
+          "id",
+          "task_type",
+          "entity_type",
+          "entity_id",
+          "dedup_key",
+          "input_json",
+          "input_hash",
+          "revision",
+          "status",
+          "priority",
+          "attempts",
+          "max_attempts",
+          "budget_key",
+          "estimated_input_tokens",
+          "estimated_output_tokens",
+          "requires_artifact",
+          "lease_token",
+          "lease_owner",
+          "lease_expires_at",
+          "not_before",
+          "result_json",
+          "result_hash",
+          "error_code",
+          "error_message",
+          "created_at",
+          "updated_at",
+          "completed_at"
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      },
+      {
+        "name": "usage_ledger",
+        "columns": [
+          "id",
+          "task_id",
+          "revision",
+          "attempt_no",
+          "budget_key",
+          "recorded_at",
+          "usage_source",
+          "input_tokens",
+          "output_tokens",
+          "reasoning_tokens",
+          "cached_input_tokens",
+          "input_chars",
+          "output_chars",
+          "estimated_input_tokens",
+          "estimated_output_tokens",
+          "model_calls",
+          "agent_starts",
+          "file_bytes_read",
+          "estimated_cost_usd",
+          "pricing_configured"
+        ],
+        "primaryKey": [
+          "id"
+        ]
+      }
+    ],
+    "indexes": [
+      "CREATE INDEX idx_attempts_task ON task_attempts(task_id, id DESC)",
+      "CREATE INDEX idx_tasks_budget ON tasks(budget_key, status)",
+      "CREATE INDEX idx_tasks_status ON tasks(status, priority DESC, created_at)",
+      "CREATE INDEX idx_usage_budget ON usage_ledger(budget_key, recorded_at)"
+    ],
+    "schedulerMeta": {
+      "last_advance": {
+        "value_length_chars": 3833,
+        "json_type": "dict",
+        "at": "2026-12-23T09:45:12.024Z",
+        "summary": {
+          "succeeded": 20,
+          "failed": 0,
+          "pending": 0
+        },
+        "result_count": 20,
+        "outcome_counts": {
+          "succeeded": 20
+        }
+      },
+      "last_rebuild": {
+        "value_length_chars": 258,
+        "json_type": "dict",
+        "at": "2026-12-23T09:45:40.132Z",
+        "stage_status_counts": {
+          "profiles:0": 1,
+          "knowledge:0": 1,
+          "corpus-shared:0": 1,
+          "items:0": 1,
+          "coverage:0": 1
+        },
+        "stage_ms_total": 27914
+      },
+      "last_rebuild_error": {
+        "value_length_chars": 345,
+        "json_type": "dict",
+        "at": "2026-12-22T04:48:02.786Z",
+        "stage": "profiles",
+        "tail_length": 265
+      },
+      "promptVersions": {
+        "value_length_chars": 105,
+        "json_type": "dict",
+        "value": {
+          "gen": "v3-inline-gen.v1",
+          "audit": "v3-inline-audit.v1",
+          "criteria": "netem-audit-criteria/v1.1-2026-12-22"
+        }
+      },
+      "rebuild_needed": {
+        "value_length_chars": 2,
+        "json_type": "list",
+        "count": 0,
+        "items": []
+      },
+      "schemaVersion": {
+        "value_length_chars": 1,
+        "json_type": "int",
+        "value": 1
+      },
+      "schema_version": {
+        "value_length_chars": 1,
+        "json_type": "int",
+        "value": 3
+      }
+    },
+    "statusLiteralsObserved": {
+      "task": {
+        "succeeded": 2465,
+        "pending": 196,
+        "failed": 44,
+        "cancelled": 4
+      },
+      "attempt": {
+        "succeeded": 2434,
+        "failed_retryable": 205,
+        "failed": 51,
+        "timed_out": 48,
+        "running": 1
+      },
+      "note": "No task status 'completed'; terminal success literal is 'succeeded'."
+    }
+  },
+  "aggregates": {
+    "sampledAtLocal": "2026-12-23T17:47:46.331+08:00",
+    "sampledAtUtc": "2026-12-23T09:47:46.331Z",
+    "rowCounts": {
+      "tasks": 2709,
+      "task_attempts": 2739,
+      "task_artifacts": 4342,
+      "task_deps": 21,
+      "usage_ledger": 2736,
+      "budgets": 1,
+      "scheduler_meta": 7,
+      "sqlite_sequence": 2
+    },
+    "taskStatusCounts": {
+      "succeeded": 2465,
+      "pending": 196,
+      "failed": 44,
+      "cancelled": 4
+    },
+    "taskTypeStatus": {
+      "audit": {
+        "failed": 11,
+        "succeeded": 267
+      },
+      "blind": {
+        "cancelled": 4,
+        "failed": 2,
+        "pending": 3,
+        "succeeded": 376
+      },
+      "fix_batch": {
+        "failed": 3,
+        "succeeded": 24
+      },
+      "generate": {
+        "failed": 10,
+        "succeeded": 304
+      },
+      "preflight": {
+        "failed": 16,
+        "pending": 185,
+        "succeeded": 728
+      },
+      "reaudit": {
+        "pending": 4,
+        "succeeded": 240
+      },
+      "repair": {
+        "failed": 1,
+        "succeeded": 247
+      },
+      "research_audit": {
+        "succeeded": 22
+      },
+      "research_repair": {
+        "failed": 1,
+        "succeeded": 21
+      },
+      "revise_blind": {
+        "pending": 4,
+        "succeeded": 236
+      }
+    },
+    "taskRevisionCounts": {
+      "1": 2708,
+      "3": 1
+    },
+    "taskAttemptsPerTaskCounts": {
+      "0": 200,
+      "1": 2333,
+      "2": 134,
+      "3": 42
+    },
+    "taskMaxAttemptsCounts": {
+      "3": 2709
+    },
+    "taskLatestUtc": "2026-12-23T09:45:12.023Z",
+    "taskLatestLocal": "2026-12-23T17:45:12.023+08:00",
+    "taskTimeRanges": {
+      "created_at": {
+        "min": "2026-12-22T03:48:01.495Z",
+        "max": "2026-12-23T09:45:11.994Z"
+      },
+      "updated_at": {
+        "min": "2026-12-22T04:00:41.961Z",
+        "max": "2026-12-23T09:45:12.023Z"
+      },
+      "completed_at": {
+        "min": "2026-12-22T04:00:41.961Z",
+        "max": "2026-12-23T09:45:12.023Z"
+      }
+    },
+    "taskUpdatedRecent": {
+      "updated_within_5m": 49,
+      "updated_within_15m": 108,
+      "updated_within_60m": 218,
+      "updated_within_360m": 457
+    },
+    "pendingBreakdown": {
+      "total": 196,
+      "preflight": 185,
+      "reaudit": 4,
+      "revise_blind": 4,
+      "blind": 3,
+      "withAttempts": 0,
+      "withNotBefore": 0
+    },
+    "taskLeaseFieldPopulated": {
+      "lease_token": 1,
+      "lease_owner": 1,
+      "lease_expires_at": 1
+    },
+    "taskErrorCodesTerminal": {
+      "CHECK_FAILED": 23,
+      "ABANDONED": 11,
+      "SUPERSEDED": 7,
+      "VERDICT_INVALID": 4,
+      "SOLVE_INVALID": 2,
+      "REPAIR_APPLY_FAILED": 1
+    },
+    "attemptStatusCounts": {
+      "succeeded": 2434,
+      "failed_retryable": 205,
+      "failed": 51,
+      "timed_out": 48,
+      "running": 1
+    },
+    "attemptErrorCodes": {
+      "(null)": 2435,
+      "NO_SESSION": 73,
+      "LAUNCH_FAILED": 59,
+      "VERDICT_INVALID": 48,
+      "LEASE_EXPIRED": 48,
+      "CHECK_FAILED": 23,
+      "SOLVE_INVALID": 17,
+      "REPAIR_APPLY_FAILED": 13,
+      "ABANDONED": 12,
+      "HASH_DRIFT": 6,
+      "SUPERSEDED": 3,
+      "RESEARCH_REVIEW_FAILED": 1,
+      "OUTPUT_MISSING": 1
+    },
+    "attemptTimeRanges": {
+      "min_started_at": "2026-12-22T03:48:16.328Z",
+      "max_started_at": "2026-12-23T09:38:16.755Z",
+      "min_finished_at": "2026-12-22T03:52:58.673Z",
+      "max_finished_at": "2026-12-23T09:45:12.023Z"
+    },
+    "attemptNaturalKey": {
+      "rows": 2739,
+      "distinct_task_revision_attemptno": 2729,
+      "multiplicity_distribution": {
+        "1": 2719,
+        "2": 10
+      }
+    },
+    "tasksWithAttemptNoGt1": 176,
+    "taskAttemptMismatches": {
+      "succeededTasksWithSuccessfulLatestAttempt": 2432,
+      "succeededTasksWithNonSuccessfulLatestAttempt": 33,
+      "failedTasksWithRunningLatestAttempt": 1,
+      "allMismatchesBeforeFormalStart": true,
+      "detail": [
+        {
+          "task_type": "research_repair",
+          "task_status": "failed",
+          "attempt_status": "running",
+          "in_formal_window": 0,
+          "before_formal_window": 1
+        },
+        {
+          "task_type": "audit",
+          "task_status": "succeeded",
+          "attempt_status": "failed_retryable",
+          "in_formal_window": 0,
+          "before_formal_window": 5
+        },
+        {
+          "task_type": "blind",
+          "task_status": "succeeded",
+          "attempt_status": "failed_retryable",
+          "in_formal_window": 0,
+          "before_formal_window": 5
+        },
+        {
+          "task_type": "fix_batch",
+          "task_status": "succeeded",
+          "attempt_status": "failed_retryable",
+          "in_formal_window": 0,
+          "before_formal_window": 1
+        },
+        {
+          "task_type": "generate",
+          "task_status": "succeeded",
+          "attempt_status": "failed",
+          "in_formal_window": 0,
+          "before_formal_window": 1
+        },
+        {
+          "task_type": "generate",
+          "task_status": "succeeded",
+          "attempt_status": "timed_out",
+          "in_formal_window": 0,
+          "before_formal_window": 1
+        },
+        {
+          "task_type": "preflight",
+          "task_status": "succeeded",
+          "attempt_status": "failed_retryable",
+          "in_formal_window": 0,
+          "before_formal_window": 6
+        },
+        {
+          "task_type": "repair",
+          "task_status": "succeeded",
+          "attempt_status": "failed",
+          "in_formal_window": 0,
+          "before_formal_window": 3
+        },
+        {
+          "task_type": "repair",
+          "task_status": "succeeded",
+          "attempt_status": "failed_retryable",
+          "in_formal_window": 0,
+          "before_formal_window": 5
+        },
+        {
+          "task_type": "research_repair",
+          "task_status": "succeeded",
+          "attempt_status": "failed",
+          "in_formal_window": 0,
+          "before_formal_window": 1
+        },
+        {
+          "task_type": "revise_blind",
+          "task_status": "succeeded",
+          "attempt_status": "failed_retryable",
+          "in_formal_window": 0,
+          "before_formal_window": 5
+        }
+      ]
+    },
+    "staleRunningAttempt": [
+      {
+        "attempt_status": "running",
+        "attempt_no": 1,
+        "attempt_revision": 3,
+        "started_at": "2026-12-22T04:14:43.353Z",
+        "finished_at": null,
+        "error_code": null,
+        "task_status": "failed",
+        "task_type": "research_repair",
+        "task_revision": 3,
+        "task_attempts": 1,
+        "max_attempts": 3,
+        "has_task_lease_token": 1,
+        "has_task_lease_owner": 1,
+        "task_lease_expires_at": "2026-12-22T04:44:43.353Z",
+        "task_updated_at": "2026-12-22T04:19:19.775Z",
+        "task_completed_at": "2026-12-22T04:19:19.775Z",
+        "started_age_seconds_at_snapshot": 106382.979,
+        "task_updated_age_seconds_at_snapshot": 106106.557
+      }
+    ],
+    "revisedTask": {
+      "count": 1,
+      "taskType": "research_repair",
+      "status": "failed",
+      "revision": 3,
+      "attempts": 1,
+      "errorCode": "ABANDONED",
+      "oldRevisionSucceededAttempts": 2,
+      "currentRevisionRunningAttempts": 1,
+      "expiredTaskLeaseHeld": true,
+      "createdUtc": "2026-12-22T04:07:46.269Z",
+      "updatedUtc": "2026-12-22T04:19:19.775Z",
+      "leaseExpiresAt": "2026-12-22T04:44:43.353Z"
+    },
+    "artifacts": {
+      "total": 4342,
+      "distinctTasks": 2466,
+      "bySchemaVersion": {
+        "netem-v3-artifact/v1": 4342
+      },
+      "byOwnerTaskType": {
+        "preflight": {
+          "artifact_rows": 1108,
+          "distinct_tasks": 728,
+          "sum_bytes": 50667576
+        },
+        "generate": {
+          "artifact_rows": 1009,
+          "distinct_tasks": 304,
+          "sum_bytes": 45750220
+        },
+        "repair": {
+          "artifact_rows": 494,
+          "distinct_tasks": 247,
+          "sum_bytes": 55607385
+        },
+        "reaudit": {
+          "artifact_rows": 480,
+          "distinct_tasks": 240,
+          "sum_bytes": 13662292
+        },
+        "revise_blind": {
+          "artifact_rows": 472,
+          "distinct_tasks": 236,
+          "sum_bytes": 8829411
+        },
+        "blind": {
+          "artifact_rows": 376,
+          "distinct_tasks": 376,
+          "sum_bytes": 5577118
+        },
+        "audit": {
+          "artifact_rows": 267,
+          "distinct_tasks": 267,
+          "sum_bytes": 11952591
+        },
+        "fix_batch": {
+          "artifact_rows": 48,
+          "distinct_tasks": 24,
+          "sum_bytes": 6197188
+        },
+        "research_repair": {
+          "artifact_rows": 44,
+          "distinct_tasks": 22,
+          "sum_bytes": 2665166
+        },
+        "research_audit": {
+          "artifact_rows": 44,
+          "distinct_tasks": 22,
+          "sum_bytes": 898251
+        }
+      },
+      "byOwnerStatus": {
+        "failed": 2,
+        "succeeded": 4340
+      },
+      "sha256Valid64Hex": 4342,
+      "sha256Invalid": 0,
+      "distinctSha256": 4331,
+      "totalBytes": 201807198,
+      "minBytes": 81,
+      "maxBytes": 317702,
+      "zeroOrNegativeBytes": 0,
+      "verifiedAtEqualsSucceededTaskCompletedAt": 4340,
+      "succeededTaskCurrentRevisionRows": 4340,
+      "oldRevisionRowsOnFailedTask": 2,
+      "succeededTasksWithoutArtifacts": 0
+    },
+    "usage": {
+      "rows": 2736,
+      "distinctTasks": 2509,
+      "distinctTaskRevisionAttemptPairs": 2680,
+      "duplicatePairs": 52,
+      "bySource": {
+        "provider-reported": 2586,
+        "unobservable": 150
+      },
+      "pricingConfigured": {
+        "0": 2736
+      },
+      "byTaskType": {
+        "preflight": {
+          "runs": 789,
+          "model_calls": 1968,
+          "agent_starts": 748,
+          "input_tokens": 12933608,
+          "output_tokens": 24422239,
+          "cached_input_tokens": 235509888,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "blind": {
+          "runs": 412,
+          "model_calls": 1232,
+          "agent_starts": 399,
+          "input_tokens": 4241276,
+          "output_tokens": 5081791,
+          "cached_input_tokens": 144688640,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "generate": {
+          "runs": 356,
+          "model_calls": 2803,
+          "agent_starts": 314,
+          "input_tokens": 16229459,
+          "output_tokens": 30031606,
+          "cached_input_tokens": 473890944,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "audit": {
+          "runs": 333,
+          "model_calls": 1010,
+          "agent_starts": 311,
+          "input_tokens": 14128699,
+          "output_tokens": 13105311,
+          "cached_input_tokens": 162494976,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "repair": {
+          "runs": 279,
+          "model_calls": 851,
+          "agent_starts": 261,
+          "input_tokens": 2446289,
+          "output_tokens": 3008560,
+          "cached_input_tokens": 99445504,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "reaudit": {
+          "runs": 246,
+          "model_calls": 701,
+          "agent_starts": 244,
+          "input_tokens": 2270708,
+          "output_tokens": 1648752,
+          "cached_input_tokens": 80461824,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "revise_blind": {
+          "runs": 243,
+          "model_calls": 693,
+          "agent_starts": 236,
+          "input_tokens": 788578,
+          "output_tokens": 342439,
+          "cached_input_tokens": 73229952,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "fix_batch": {
+          "runs": 29,
+          "model_calls": 311,
+          "agent_starts": 27,
+          "input_tokens": 538353,
+          "output_tokens": 129121,
+          "cached_input_tokens": 36820096,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "research_repair": {
+          "runs": 27,
+          "model_calls": 77,
+          "agent_starts": 24,
+          "input_tokens": 513251,
+          "output_tokens": 475143,
+          "cached_input_tokens": 10148992,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        },
+        "research_audit": {
+          "runs": 22,
+          "model_calls": 66,
+          "agent_starts": 22,
+          "input_tokens": 539967,
+          "output_tokens": 327381,
+          "cached_input_tokens": 8693888,
+          "reasoning_tokens": null,
+          "input_chars": 0,
+          "output_chars": 0,
+          "file_bytes_read": 0,
+          "configured_cost_usd": 0
+        }
+      },
+      "totals": {
+        "inputTokens": 54630188,
+        "outputTokens": 78572343,
+        "cachedInputTokens": 1325384704,
+        "reasoningTokensNonZero": 0,
+        "modelCalls": 9712,
+        "agentStarts": 2586,
+        "inputChars": 0,
+        "outputChars": 0,
+        "estimatedCostRows": 0,
+        "fileBytesRead": 0
+      },
+      "recordedAtRange": {
+        "min": "2026-12-22T03:52:58.673Z",
+        "max": "2026-12-23T09:45:12.023Z"
+      }
+    },
+    "usageDuplicateAnalysis": {
+      "distinct_attempt_pairs": 2680,
+      "rows": 2736,
+      "pair_multiplicity_distribution": {
+        "2": 48,
+        "3": 4
+      },
+      "duplicate_pair_count": 52,
+      "extra_rows_above_one_per_pair": 56,
+      "duplicate_pairs_by_task_type": {
+        "preflight": 14,
+        "generate": 11,
+        "repair": 10,
+        "revise_blind": 5,
+        "blind": 5,
+        "audit": 5,
+        "research_repair": 1,
+        "fix_batch": 1
+      },
+      "duplicate_pairs_time_range": [
+        "2026-12-22T03:59:04.618Z",
+        "2026-12-23T06:36:48.976Z"
+      ],
+      "duplicate_pairs_with_varying_values": {
+        "input_tokens": 36,
+        "output_tokens": 36,
+        "cached_input_tokens": 36,
+        "model_calls": 36,
+        "agent_starts": 36
+      },
+      "totals_all_rows_vs_dedup_max_id": {
+        "input_tokens": {
+          "all_rows": 54630188,
+          "one_row_per_attempt_pair": 54305366,
+          "extra_rows_delta": 324822
+        },
+        "output_tokens": {
+          "all_rows": 78572343,
+          "one_row_per_attempt_pair": 77735433,
+          "extra_rows_delta": 836910
+        },
+        "cached_input_tokens": {
+          "all_rows": 1325384704,
+          "one_row_per_attempt_pair": 1316812160,
+          "extra_rows_delta": 8572544
+        },
+        "model_calls": {
+          "all_rows": 9712,
+          "one_row_per_attempt_pair": 9622,
+          "extra_rows_delta": 90
+        },
+        "agent_starts": {
+          "all_rows": 2586,
+          "one_row_per_attempt_pair": 2571,
+          "extra_rows_delta": 15
+        }
+      }
+    },
+    "budgets": [
+      {
+        "budget_key": "v3",
+        "max_input_tokens": null,
+        "max_output_tokens": null,
+        "max_estimated_tokens": null,
+        "max_cost_usd": null,
+        "max_model_calls": null,
+        "max_agent_starts": null,
+        "max_starts_per_minute": null,
+        "max_pending": null,
+        "updated_at": "2026-12-22T03:47:41.635Z"
+      }
+    ],
+    "budgetSchemaOnlyEvidence": {
+      "tasksWithNonzeroEstimatedInput": 0,
+      "tasksWithNonzeroEstimatedOutput": 0,
+      "tasksRequiringArtifact": 0,
+      "pricingConfiguredRows": 0,
+      "costEstimatedRows": 0
+    },
+    "hashIdempotency": {
+      "dedup_key_total": 2709,
+      "dedup_key_distinct": 2709,
+      "task_id_matches_sha256_prefix_of_dedup_key": 2705,
+      "task_id_mismatch": 4,
+      "input_hash_matches_exact_stored_input_json_bytes_sha256": 2709,
+      "input_hash_mismatch": 0,
+      "result_hash_non_null": 2465,
+      "result_hash_64hex": 2465,
+      "result_hash_not_64hex": 0,
+      "result_hash_recomputed_equal": 2465,
+      "result_hash_recomputed_not_equal": 0,
+      "result_hash_recompute_error": 0,
+      "result_hash_null_among_succeeded": 0,
+      "result_json_null_among_succeeded": 0
+    },
+    "idMismatchByType": {
+      "preflight": 4
+    },
+    "dependencies": {
+      "rows": 21,
+      "distinct_tasks": 21,
+      "distinct_depends_on": 21,
+      "dangling_refs": 0,
+      "parent_status_counts": {
+        "succeeded": 21
+      }
+    }
+  },
+  "runtimeEvidence": {
+    "processScanLocal": "2026-12-23T17:49:20.6111611+08:00",
+    "productionControllerProcessFound": false,
+    "note": "Win32_Process scan matched DSH desktop host/children, artifact-session host-daemon node, rea mcp node, and pythonw report daemon; no supervisor.py, v3-orchestrator.mjs, full-progress.mjs, or headless production executable with project/chunk markers.",
+    "reporterDaemon": {
+      "pid": 23088,
+      "name": "pythonw.exe",
+      "startedUtc": "2026-12-23T09:25:23.5865190Z",
+      "script": "D:/NETEM_DSH_Stability/scripts/production_report.py",
+      "argsSummary": "--daemon --poll-sec 60 --report-interval-sec 300 --max-hours 72",
+      "role": "independent read-only observability reporter per report docs; not production controller"
+    },
+    "pauseGate": {
+      "path": "var/v3-tasks/production-pause.json",
+      "exists": true,
+      "mtimeLocal": "2026-12-23T17:39:45.7418212+08:00",
+      "paused": true,
+      "reason": "scheduling_optimization_deploy",
+      "atUtc": "2026-12-23T09:39:45.605Z"
+    },
+    "supervisorState": {
+      "path": "D:/NETEM_DSH_Stability/state/supervisor_state.json",
+      "mtimeUtc": "2026-12-23T09:45:51.0788846Z",
+      "paused": true,
+      "runsTotal": 10,
+      "consecutiveFailures": 0,
+      "lastStatus": "ok",
+      "lastExitCode": 0
+    },
+    "activeChunk": {
+      "path": "var/v3-tasks/active-chunk.json",
+      "mtimeLocal": "2026-12-23T17:45:51.0758839+08:00",
+      "active": false,
+      "pending": false,
+      "capturedAtUtc": "2026-12-23T09:34:10.232Z",
+      "endedAtUtc": "2026-12-23T09:45:51.075Z"
+    },
+    "lastClaim": {
+      "path": "var/v3-tasks/last-claim.json",
+      "mtimeLocal": "2026-12-23T17:38:16.9438221+08:00",
+      "count": 0,
+      "dispatchLength": 0
+    },
+    "mtimes": {
+      "v3ControlMain": "2026-12-23T09:45:43.7113044Z",
+      "v3ControlWal": "2026-12-23T09:46:33.6249567Z (0 bytes)",
+      "v3ControlShm": "2026-12-23T09:49:19.9275665Z",
+      "fullProductionStatus": "2026-12-23T09:45:43.6585613Z",
+      "checkpointJson": "2026-12-23T09:45:50.9908829Z",
+      "checkpointMd": "2026-12-23T09:45:50.9918845Z",
+      "activeChunk": "2026-12-23T09:45:51.0758839Z",
+      "pipelineSqlite": "2026-12-23T09:45:40.0195983Z",
+      "latestRunReport": "2026-12-23T09:46:15.5174144Z"
+    },
+    "schedulerMeta": {
+      "lastAdvance": {
+        "value_length_chars": 3833,
+        "json_type": "dict",
+        "at": "2026-12-23T09:45:12.024Z",
+        "summary": {
+          "succeeded": 20,
+          "failed": 0,
+          "pending": 0
+        },
+        "result_count": 20,
+        "outcome_counts": {
+          "succeeded": 20
+        }
+      },
+      "lastRebuild": {
+        "value_length_chars": 258,
+        "json_type": "dict",
+        "at": "2026-12-23T09:45:40.132Z",
+        "stage_status_counts": {
+          "profiles:0": 1,
+          "knowledge:0": 1,
+          "corpus-shared:0": 1,
+          "items:0": 1,
+          "coverage:0": 1
+        },
+        "stage_ms_total": 27914
+      },
+      "rebuildNeeded": {
+        "value_length_chars": 2,
+        "json_type": "list",
+        "count": 0,
+        "items": []
+      }
+    }
+  },
+  "anomalies": {
+    "staleRunningAttemptAndLeaseResidue": {
+      "taskStatus": "failed",
+      "taskType": "research_repair",
+      "attemptStatus": "running",
+      "attemptNo": 1,
+      "revision": 3,
+      "startedAtUtc": "2026-12-22T04:14:43.353Z",
+      "ageSecondsAtSnapshot": 106382.979,
+      "taskLeaseExpiresAtUtc": "2026-12-22T04:44:43.353Z",
+      "taskCompletedAtUtc": "2026-12-22T04:19:19.775Z",
+      "whyNotReapedByCode": "recoverStale() selects tasks with status='running', leaving a failed task's residual running attempt/lease fields untouched"
+    },
+    "latestAttemptMismatch": {
+      "succeededTasksWithNonSucceededLatestAttempt": 33,
+      "failedTaskWithRunningLatestAttempt": 1,
+      "inFormalProductionWindow": 0
+    },
+    "revisionReset": {
+      "onlyRevisedTasks": 1,
+      "revision3Status": "failed",
+      "oldRevisionAttempts": 2,
+      "oldRevisionArtifacts": 2,
+      "attemptRowsForThisTask": 3,
+      "retryResetResidue": {
+        "taskType": "repair",
+        "status": "succeeded",
+        "revision": 1,
+        "attemptRows": 6,
+        "duplicateNaturalKeyPairs": 3,
+        "description": "Two cycles of attempt_no 1-3 for the same task/revision; duplicate attempt_no rows exist across DB (10 natural-key pairs, 20 rows)."
+      }
+    },
+    "usageDuplicateNaturalKeys": {
+      "duplicatePairs": 52,
+      "extraRows": 56,
+      "multiplicity": {
+        "2": 48,
+        "3": 4
+      },
+      "pairsWithVaryingValues": 36,
+      "lastDuplicateRecordedAtUtc": "2026-12-23T06:36:48.976Z",
+      "beforeFormalStartUtc": "2026-12-23T08:16:42.533Z",
+      "dedupMaxIdDelta": {
+        "inputTokens": 324822,
+        "outputTokens": 836910,
+        "cachedInputTokens": 8572544,
+        "modelCalls": 90,
+        "agentStarts": 15
+      }
+    }
+  },
+  "reportReconciliation": {
+    "checkpoint": {
+      "checkpoint_updatedAt": "2026-12-23T09:45:50.990Z",
+      "checkpoint_capturedAt": "2026-12-23T09:45:45.496Z",
+      "status_generatedAt": "2026-12-23T09:45:43.653Z",
+      "task_counts_exact_match": true,
+      "running_exact_match": true,
+      "rebuildNeeded_exact_match": true,
+      "usage_by_task_type_exact_match": true,
+      "usage_totals_from_db": {
+        "runs": 2736,
+        "modelCalls": 9712,
+        "inputTokens": 54630188,
+        "outputTokens": 78572343,
+        "cacheReadTokens": 1325384704,
+        "agentStarts": 2586,
+        "totalTokens": 1458587235
+      },
+      "status_to_checkpoint_progress_match": {
+        "plannedBatches": true,
+        "generatedBatches": true,
+        "auditedBatches": true,
+        "passedItems": true,
+        "reviseItems": true,
+        "passedProfiles": true,
+        "failedProfiles": true,
+        "invalidVerdicts": true,
+        "usableItems": true,
+        "aiAuditedProfiles": true,
+        "counts_equal": null,
+        "canonical_usable_candidate_quarantined_rejected_total": true
+      },
+      "formal_window_db": {
+        "attempt_rows": 144,
+        "attempt_tasks": 144,
+        "attempt_succeeded": 144,
+        "attempt_non_succeeded": 0,
+        "usage_rows": 144,
+        "model_calls": 676,
+        "input_tokens": 3697783,
+        "output_tokens": 7010752,
+        "cache_read_tokens": 46577792,
+        "agent_starts": 144
+      },
+      "formal_window_report_match": {
+        "model_calls_676": true,
+        "input_3697783": true,
+        "output_7010752": true,
+        "cache_46577792": true,
+        "agent_starts_144": true,
+        "usage_rows_144": true,
+        "attempts_succeeded_144": true
+      },
+      "report_cumulative_usage_arithmetic": {
+        "input": 54630188,
+        "output": 78572343,
+        "cache": 1325384704,
+        "sum": 1458587235,
+        "report_total": 1458587235
+      }
+    },
+    "fullProductionStatus": {
+      "generatedAtUtc": "2026-12-23T09:45:43.653Z",
+      "supportedRelation": "Checkpoint progress fields equal full-production-status totals/canonical subset; not independently recomputed from canonical business files.",
+      "totals": {
+        "plannedBatches": 1378,
+        "generatedBatches": 471,
+        "auditedBatches": 460,
+        "passedItems": 26651,
+        "reviseItems": 392,
+        "passedProfiles": 1285,
+        "usableItems": 36713,
+        "aiAuditedProfiles": 4050
+      }
+    },
+    "formalWindow": {
+      "startUtc": "2026-12-23T08:16:42.533Z",
+      "checks": {
+        "attempts_started_in_formal_window": {
+          "rows": 144,
+          "distinct_tasks": 144
+        },
+        "attempts_in_formal_window_by_status": {
+          "succeeded": 144
+        },
+        "attempts_in_formal_window_by_type": {
+          "preflight": 60,
+          "generate": 31,
+          "audit": 18,
+          "blind": 15,
+          "repair": 8,
+          "reaudit": 8,
+          "revise_blind": 4
+        },
+        "attempts_per_task_in_formal_window": {
+          "1": 144
+        },
+        "succeeded_attempts_per_task_in_formal_window_gt1": 0,
+        "attempts_in_formal_window_error_codes": {
+          "(null)": 144
+        },
+        "tasks_updated_in_formal_window": {
+          "rows": 276,
+          "by_status": {
+            "pending": 132,
+            "succeeded": 144
+          },
+          "by_type_status": {
+            "audit|succeeded": 18,
+            "blind|pending": 3,
+            "blind|succeeded": 15,
+            "generate|succeeded": 31,
+            "preflight|pending": 121,
+            "preflight|succeeded": 60,
+            "reaudit|pending": 4,
+            "reaudit|succeeded": 8,
+            "repair|succeeded": 8,
+            "revise_blind|pending": 4,
+            "revise_blind|succeeded": 4
+          }
+        },
+        "tasks_completed_in_formal_window": {
+          "rows": 144,
+          "by_status": {
+            "succeeded": 144
+          },
+          "by_type_status": {
+            "audit|succeeded": 18,
+            "blind|succeeded": 15,
+            "generate|succeeded": 31,
+            "preflight|succeeded": 60,
+            "reaudit|succeeded": 8,
+            "repair|succeeded": 8,
+            "revise_blind|succeeded": 4
+          }
+        },
+        "tasks_created_in_formal_window_by_type_status": {
+          "audit|succeeded": 15,
+          "blind|pending": 3,
+          "blind|succeeded": 12,
+          "generate|succeeded": 31,
+          "preflight|pending": 121,
+          "reaudit|pending": 4,
+          "reaudit|succeeded": 1,
+          "repair|succeeded": 8,
+          "revise_blind|pending": 4,
+          "revise_blind|succeeded": 3
+        },
+        "usage_in_formal_window": {
+          "rows": 144,
+          "by_source": {
+            "provider-reported": 144
+          },
+          "totals": {
+            "input_tokens": 3697783,
+            "output_tokens": 7010752,
+            "cached_input_tokens": 46577792,
+            "model_calls": 676,
+            "agent_starts": 144
+          }
+        },
+        "artifacts_in_formal_window": {
+          "rows": 284,
+          "distinct_tasks": 144,
+          "by_type": {
+            "generate": 121,
+            "preflight": 90,
+            "audit": 18,
+            "repair": 16,
+            "reaudit": 16,
+            "blind": 15,
+            "revise_blind": 8
+          }
+        },
+        "succeeded_with_latest_attempt_not_succeeded_in_window": 0
+      },
+      "reportWindowMatch": {
+        "model_calls_676": true,
+        "input_3697783": true,
+        "output_7010752": true,
+        "cache_46577792": true,
+        "agent_starts_144": true,
+        "usage_rows_144": true,
+        "attempts_succeeded_144": true
+      }
+    },
+    "cumulativeUsageLedger": {
+      "matchesReportArithmetic": true,
+      "totals": {
+        "inputTokens": 54630188,
+        "outputTokens": 78572343,
+        "cachedInputTokens": 1325384704,
+        "totalTokens": 1458587235,
+        "modelCalls": 9712,
+        "agentStarts": 2586,
+        "rows": 2736
+      },
+      "caveat": "Full-ledger sums include 56 rows beyond one row per task/revision/attempt_no natural key (all duplicates precede formal window)."
+    },
+    "pauseAndLiveness": {
+      "supported": true,
+      "evidence": "No production controller process; pause gate on since 17:39:45 +08; supervisor state paused; chunk ended 17:45:51; WAL 0; task state unchanged across T1/T2; checkpoint reports running:[]."
+    },
+    "staleLeaseClaim": {
+      "withinFormalWindowSupported": true,
+      "globalCaveat": "One old residual running attempt/lease remains on failed research_repair task from 2026-12-22; report's 0 recoveries/orphan checks is window-scoped."
+    }
+  },
+  "uncertainties": [
+    "Snapshots are non-atomic plain copies; main hash identical across T1/T2 and WAL zero, but no SQLite backup-API transaction boundary.",
+    "Only two samples (17:47:46 and 17:49:35 +08); later state may change, especially if pause gate is removed.",
+    "Canonical item/profile/knowledge quality counts in full-production-status were not recomputed because that requires reading business artifacts outside DB-only aggregate scope.",
+    "DB metadata verifies stored input/result SHA-256 and artifact publication metadata; current on-disk artifact byte hashes and per-decision contentHash/sourceSha256 inside bound audit files were not re-read.",
+    "Cause of retry/reset/salvage mismatches is inferred from scheduler/orchestrator code paths, not established event-by-event from DB.",
+    "Process scan is point-in-time Win32_Process visibility; short-lived processes between scans could be missed."
+  ]
+}

@@ -1,0 +1,784 @@
+{
+  "database": "D:\\APR\\research\\db-snapshot\\v3-control-T1\\v3-control.sqlite",
+  "opened_mode": "ro; query_only=ON",
+  "sqlite_version": "3.50.4",
+  "integrity_check": [
+    "ok"
+  ],
+  "quick_check": [
+    "ok"
+  ],
+  "foreign_key_check_count": 0,
+  "pragma_user_version": 0,
+  "pragma_application_id": 0,
+  "pragma_page_size": 4096,
+  "pragma_page_count": 1501,
+  "pragma_freelist_count": 0,
+  "pragma_journal_mode": "wal",
+  "pragma_auto_vacuum": 0,
+  "objects": [
+    {
+      "type": "index",
+      "name": "idx_attempts_task",
+      "table": "task_attempts",
+      "sql": "CREATE INDEX idx_attempts_task ON task_attempts(task_id, id DESC)"
+    },
+    {
+      "type": "index",
+      "name": "idx_tasks_budget",
+      "table": "tasks",
+      "sql": "CREATE INDEX idx_tasks_budget ON tasks(budget_key, status)"
+    },
+    {
+      "type": "index",
+      "name": "idx_tasks_status",
+      "table": "tasks",
+      "sql": "CREATE INDEX idx_tasks_status ON tasks(status, priority DESC, created_at)"
+    },
+    {
+      "type": "index",
+      "name": "idx_usage_budget",
+      "table": "usage_ledger",
+      "sql": "CREATE INDEX idx_usage_budget ON usage_ledger(budget_key, recorded_at)"
+    },
+    {
+      "type": "table",
+      "name": "budgets",
+      "table": "budgets",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "budget_key",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "max_input_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "max_output_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "max_estimated_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "max_cost_usd",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "max_model_calls",
+          "type": "INTEGER",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "max_agent_starts",
+          "type": "INTEGER",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "max_starts_per_minute",
+          "type": "INTEGER",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "max_pending",
+          "type": "INTEGER",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE budgets (\n        budget_key TEXT PRIMARY KEY,\n        max_input_tokens REAL,\n        max_output_tokens REAL,\n        max_estimated_tokens REAL,\n        max_cost_usd REAL,\n        max_model_calls INTEGER,\n        max_agent_starts INTEGER,\n        max_starts_per_minute INTEGER,\n        max_pending INTEGER,\n        updated_at TEXT NOT NULL\n      )"
+    },
+    {
+      "type": "table",
+      "name": "scheduler_meta",
+      "table": "scheduler_meta",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "key",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "value",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE scheduler_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+    },
+    {
+      "type": "table",
+      "name": "sqlite_sequence",
+      "table": "sqlite_sequence",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "name",
+          "type": "",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 1,
+          "name": "seq",
+          "type": "",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE sqlite_sequence(name,seq)"
+    },
+    {
+      "type": "table",
+      "name": "task_artifacts",
+      "table": "task_artifacts",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "task_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "revision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "cid": 2,
+          "name": "path",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 3
+        },
+        {
+          "cid": 3,
+          "name": "sha256",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "bytes",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "schema_version",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "verified_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE task_artifacts (\n        task_id TEXT NOT NULL,\n        revision INTEGER NOT NULL,\n        path TEXT NOT NULL,\n        sha256 TEXT NOT NULL,\n        bytes INTEGER NOT NULL,\n        schema_version TEXT NOT NULL,\n        verified_at TEXT NOT NULL,\n        PRIMARY KEY (task_id, revision, path)\n      )"
+    },
+    {
+      "type": "table",
+      "name": "task_attempts",
+      "table": "task_attempts",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "task_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "revision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "attempt_no",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "worker_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "lease_token",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "started_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "finished_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "error_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "error_message",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE task_attempts (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        task_id TEXT NOT NULL,\n        revision INTEGER NOT NULL,\n        attempt_no INTEGER NOT NULL,\n        worker_id TEXT NOT NULL,\n        lease_token TEXT NOT NULL,\n        status TEXT NOT NULL,\n        started_at TEXT NOT NULL,\n        finished_at TEXT,\n        error_code TEXT,\n        error_message TEXT\n      )"
+    },
+    {
+      "type": "table",
+      "name": "task_deps",
+      "table": "task_deps",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "task_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "depends_on",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 2
+        }
+      ],
+      "foreign_keys": [
+        [
+          0,
+          0,
+          "tasks",
+          "depends_on",
+          "id",
+          "NO ACTION",
+          "CASCADE"
+        ],
+        [
+          1,
+          0,
+          "tasks",
+          "task_id",
+          "id",
+          "NO ACTION",
+          "CASCADE"
+        ]
+      ],
+      "sql": "CREATE TABLE task_deps (\n        task_id TEXT NOT NULL,\n        depends_on TEXT NOT NULL,\n        PRIMARY KEY (task_id, depends_on),\n        FOREIGN KEY (task_id) REFERENCES tasks(id) ON DELETE CASCADE,\n        FOREIGN KEY (depends_on) REFERENCES tasks(id) ON DELETE CASCADE\n      )"
+    },
+    {
+      "type": "table",
+      "name": "tasks",
+      "table": "tasks",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "task_type",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "entity_type",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "entity_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "dedup_key",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "input_json",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "input_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "revision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "priority",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": "50",
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "attempts",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "max_attempts",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": "3",
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "budget_key",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": "'default'",
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "estimated_input_tokens",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "estimated_output_tokens",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "requires_artifact",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 16,
+          "name": "lease_token",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 17,
+          "name": "lease_owner",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 18,
+          "name": "lease_expires_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 19,
+          "name": "not_before",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 20,
+          "name": "result_json",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 21,
+          "name": "result_hash",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 22,
+          "name": "error_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 23,
+          "name": "error_message",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 24,
+          "name": "created_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 25,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 26,
+          "name": "completed_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE tasks (\n        id TEXT PRIMARY KEY,\n        task_type TEXT NOT NULL,\n        entity_type TEXT NOT NULL,\n        entity_id TEXT NOT NULL,\n        dedup_key TEXT NOT NULL UNIQUE,\n        input_json TEXT NOT NULL,\n        input_hash TEXT NOT NULL,\n        revision INTEGER NOT NULL DEFAULT 1,\n        status TEXT NOT NULL,\n        priority INTEGER NOT NULL DEFAULT 50,\n        attempts INTEGER NOT NULL DEFAULT 0,\n        max_attempts INTEGER NOT NULL DEFAULT 3,\n        budget_key TEXT NOT NULL DEFAULT 'default',\n        estimated_input_tokens REAL NOT NULL DEFAULT 0,\n        estimated_output_tokens REAL NOT NULL DEFAULT 0,\n        requires_artifact INTEGER NOT NULL DEFAULT 0,\n        lease_token TEXT,\n        lease_owner TEXT,\n        lease_expires_at TEXT,\n        not_before TEXT,\n        result_json TEXT,\n        result_hash TEXT,\n        error_code TEXT,\n        error_message TEXT,\n        created_at TEXT NOT NULL,\n        updated_at TEXT NOT NULL,\n        completed_at TEXT\n      )"
+    },
+    {
+      "type": "table",
+      "name": "usage_ledger",
+      "table": "usage_ledger",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "task_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "revision",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "attempt_no",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "budget_key",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "recorded_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "usage_source",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "input_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "output_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "reasoning_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "cached_input_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "input_chars",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "output_chars",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "estimated_input_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "estimated_output_tokens",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "model_calls",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 16,
+          "name": "agent_starts",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 17,
+          "name": "file_bytes_read",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 18,
+          "name": "estimated_cost_usd",
+          "type": "REAL",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 19,
+          "name": "pricing_configured",
+          "type": "INTEGER",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE usage_ledger (\n        id INTEGER PRIMARY KEY AUTOINCREMENT,\n        task_id TEXT NOT NULL,\n        revision INTEGER NOT NULL,\n        attempt_no INTEGER NOT NULL,\n        budget_key TEXT NOT NULL,\n        recorded_at TEXT NOT NULL,\n        usage_source TEXT NOT NULL,\n        input_tokens REAL,\n        output_tokens REAL,\n        reasoning_tokens REAL,\n        cached_input_tokens REAL,\n        input_chars REAL NOT NULL DEFAULT 0,\n        output_chars REAL NOT NULL DEFAULT 0,\n        estimated_input_tokens REAL,\n        estimated_output_tokens REAL,\n        model_calls REAL NOT NULL DEFAULT 0,\n        agent_starts REAL NOT NULL DEFAULT 0,\n        file_bytes_read REAL NOT NULL DEFAULT 0,\n        estimated_cost_usd REAL,\n        pricing_configured INTEGER NOT NULL DEFAULT 0\n      )"
+    }
+  ]
+}

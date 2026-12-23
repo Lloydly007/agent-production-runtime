@@ -1,0 +1,151 @@
+{
+  "database": "D:\\APR\\research\\db-snapshot\\pipeline-T1\\pipeline.sqlite",
+  "opened_mode": "ro; query_only=ON",
+  "sqlite_version": "3.50.4",
+  "integrity_check": [
+    "ok"
+  ],
+  "quick_check": [
+    "ok"
+  ],
+  "foreign_key_check_count": 0,
+  "pragma_user_version": 0,
+  "pragma_application_id": 0,
+  "pragma_page_size": 4096,
+  "pragma_page_count": 42,
+  "pragma_freelist_count": 0,
+  "pragma_journal_mode": "delete",
+  "pragma_auto_vacuum": 0,
+  "objects": [
+    {
+      "type": "table",
+      "name": "runs",
+      "table": "runs",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "command",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "started_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "finished_at",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "cost_usd",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "detail",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE runs (id TEXT PRIMARY KEY, command TEXT NOT NULL, started_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL, cost_usd REAL NOT NULL DEFAULT 0, detail TEXT)"
+    },
+    {
+      "type": "table",
+      "name": "stage_cache",
+      "table": "stage_cache",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "stage",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "input_hash",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "output_hash",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "status",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "detail",
+          "type": "TEXT",
+          "notnull": 0,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "updated_at",
+          "type": "TEXT",
+          "notnull": 1,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "cost_usd",
+          "type": "REAL",
+          "notnull": 1,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "sql": "CREATE TABLE stage_cache (stage TEXT PRIMARY KEY, input_hash TEXT NOT NULL, output_hash TEXT, status TEXT NOT NULL, detail TEXT, updated_at TEXT NOT NULL, cost_usd REAL NOT NULL DEFAULT 0)"
+    }
+  ]
+}
