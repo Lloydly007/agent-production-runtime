@@ -1,10 +1,16 @@
-# Agent Production Runtime（APR）
+# APR — 滚动调度 Headless Agent 运行时
 
-> 临时工程名 APR（Agent Production Runtime）· v0.1.0 · 本地优先、可恢复的 AI Agent 生产运行框架
+> Agent Production Runtime（APR）· v0.1.0 · **正式产品定位：滚动调度 Headless Agent 运行时**（Rolling-Scheduled Headless Agent Runtime）
 
-APR 是从 NETEM 长期生产与 DSH 稳定性实践中提炼、重新设计并独立实现的**最小可用生产运行时**。它不是聊天机器人、不是多 Agent 对话框架，也不控制、导入或修改现有 NETEM 正式生产。
+APR 的正式产品定位是**滚动调度 Headless Agent 运行时**：把长时 AI 生产从交互会话中剥离出来，用持久化控制面持续调度无界面的 Headless Agent Worker；任务完成即摄取并滚动补位，外部 Supervisor 以有界 Host epoch 接续运行，成果以不可变版本、精确审核绑定和质量门验收，崩溃可恢复。本地优先，v0.1 运行在单机 SQLite 上。
 
-APR 让应用层只定义四件事：要交付什么、任务类型和 Agent 角色是什么、任务依赖如何推进、成果必须通过哪些质量门。程序化控制面统一负责：持久任务与尝试、租约与 fencing、依赖调度、角色容量/背压、Agent 执行后端、不可变成果与审核绑定、幂等提交、故障恢复、有界 Supervisior 生命周期、事件日志和可复算指标。
+一句话：**让 Agent 生产成为一条可恢复、可审计、可持续补位的流水线，而不是一串等人盯着的聊天会话。**
+
+> 口径说明：这里的“滚动”指**滚动调度 / 滚动补位（rolling refill）与多 epoch 接续**，不是零停机滚动部署或多机调度；这里的“Headless”指执行面由无界面 Agent Worker 承担，DSH 插件只是操作入口。完整定义、边界和验证状态见 [docs/product-positioning.md](docs/product-positioning.md)。
+
+APR 从 NETEM 长期生产与 DSH 稳定性实践中提炼、重新设计并独立实现。它不是聊天机器人、不是多 Agent 对话框架，也不控制、导入或修改现有 NETEM 正式生产。
+
+APR 让应用层只定义四件事：要交付什么、任务类型和 Agent 角色是什么、任务依赖如何推进、成果必须通过哪些质量门。程序化控制面统一负责：持久任务与尝试、租约与 fencing、依赖调度、角色容量/背压、Agent 执行后端、不可变成果与审核绑定、幂等提交、故障恢复、有界 Host 生命周期、事件日志和可复算指标。
 
 ---
 
@@ -12,6 +18,7 @@ APR 让应用层只定义四件事：要交付什么、任务类型和 Agent 角
 
 | 项目 | 状态 |
 |---|---|
+| 正式产品定位 | **滚动调度 Headless Agent 运行时**；v0.1.0 为该定位的参考实现 |
 | 独立工作区 | D:/APR，与 NETEM、D:/NETEM_DSH_Stability 完全分离 |
 | 核心实现 | Python 3.11+；stdlib sqlite3/subprocess/threading + psutil；无 Web/服务端依赖 |
 | 安装与 CLI | 已以 editable 方式安装；apr init/run/supervise/status/report/verify 等命令可运行 |
@@ -20,7 +27,7 @@ APR 让应用层只定义四件事：要交付什么、任务类型和 Agent 角
 | 加速仿真 | 40 项 / 120 任务 / 9 次瞬时重试 / 40 个有效提交；Mock 执行器，非真实模型 |
 | 真实 DSH CLI | 在全新隔离 HOME/DSH_HOME 下成功启动真实 DSH headless CLI 并捕获 session；因未复制任何凭据，按预期以 MISSING_CREDENTIAL 清晰失败 |
 | 真实模型推理 | **未完成成功调用/长期验证**；不能用 Mock/仿真结果代替真实模型长期产能证明 |
-| 生产成熟度 | 研究原型 / 可运行 MVP；未做多机 HA、安全沙箱、真实模型并发压测、多日 soak |
+| 生产成熟度 | 参考实现 / 可运行 MVP；滚动补位与 Supervisor 已用 Mock/Process 验证，真实 Headless 模型端到端尚待隔离凭据验证；未做多机 HA、安全沙箱、多日 soak |
 
 证据位于 evidence/ 与 research/；验收结论与限制见根目录的《AI Agent生产运行框架——架构提炼与工程验收报告.md》。
 
@@ -36,10 +43,10 @@ APR 让应用层只定义四件事：要交付什么、任务类型和 Agent 角
    采用「任务可能重复执行 + 成果幂等提交」：每次领取有 attempt 与随机租约 token/result nonce；提交在事务内校验尝试、租约、基础版本和审核绑定。宿主在 Worker 完成但未摄取时崩溃，租约到期后可采纳持久 outbox 中的同一结果，不重复写成果版本。
 4. **不可变成果 + 精确版本质量门**  
    成果字节进入内容寻址 CAS；每次修改产生新版本并要求 base_version_id，乐观并发拒绝陈旧写入。审核记录绑定 artifact_version_id + digest + criteria_version；新版本不继承旧 pass；提交只接受当前 head 且每个质量门最新结论通过。
-5. **滚动补位与跨角色背压**  
-   Runtime 每次循环先摄取已完成结果，再立即补位，不等待整批结束。支持全局/角色并发上限、角色 WIP 、max_pending、优先级 + 等待老化防饥饿，以及「下游待审核积压超过阈值时限制上游角色领取」。
-6. **有界 Host + 外部 Supervisor**  
-   Supervisor 持有独占 controller 锁，启动有界 Host 子进程，监控进程树 RSS、磁盘与心跳，ACTIVE/DRAINING/MAINTENANCE 状态显式化；到时限或资源阈值时写 drain 请求，让活动任务在宽限期内完成，超时才终止进程树。维护钩子仅在没有 Host 运行时执行。
+5. **滚动调度：完成即摄取、立即补位**  
+   滚动调度是产品第一定位。Runtime 每次循环先摄取已完成结果，再立即补位，不等待整批结束。支持全局/角色并发上限、角色 WIP、max_pending、优先级 + 等待老化防饥饿，以及「下游待审核积压超过阈值时限制上游角色领取」。这里的滚动是任务级滚动补位与多 epoch 接续，不是零停机滚动部署。
+6. **Headless 执行面：有界 Host epoch + 外部 Supervisor 接续**  
+   Headless 是产品执行定位：任务由无界面 Agent 后端执行（DSHHeadless / Process / Mock），DSH 交互会话与插件只是操作入口，不作为生产宿主。Supervisor 持有独占 controller 锁，持续启动有界 Host 子进程，监控进程树 RSS、磁盘与心跳，ACTIVE/DRAINING/MAINTENANCE 状态显式化；到时限或资源阈值时写 drain 请求，让活动任务在宽限期内完成，超时才终止进程树。维护钩子仅在没有 Host 运行时执行。
 7. **诚实的资源与并发观测**  
    分别记录配置并发上限、数据库 running、实际运行 Worker 数、等待摄取数、后端上报的模型调用在途数；采样值与状态迁移峰值分开报告。Token 区分 provider-reported / estimated / unavailable；无上报时绝不伪造 0 或金额。
 
@@ -152,6 +159,7 @@ D:/APR
 
 ## 文档索引
 
+- docs/product-positioning.md — **正式产品定位：滚动调度 Headless Agent 运行时**（定义、边界、验证状态、里程碑与口径规范）
 - docs/architecture.md — 架构、状态机、调度、质量流水线、Supervisor
 - docs/quickstart.md — 安装、配置、CLI、三个示例运行
 - docs/application-development.md — 上层应用与 PlanningContext/HandlerContext API
@@ -163,4 +171,5 @@ D:/APR
 - docs/netem-relationship.md — 与 NETEM/DSH 稳定性的精确关系及成熟度口径
 - docs/mature-frameworks-summary.md — 成熟系统对照与许可结论摘要
 - docs/known-issues-roadmap.md — 已知问题与后续计划
+- DSH 操作插件（独立仓库）— https://github.com/Lloydly007/dsh-apr
 - AI Agent生产运行框架——架构提炼与工程验收报告.md — 最终验收报告

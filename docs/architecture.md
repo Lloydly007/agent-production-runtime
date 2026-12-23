@@ -2,7 +2,9 @@
 
 ## 1. 设计目标与非目标
 
-APR 面向「大规模、有明确交付物、有依赖、需要长期运行、要求成果质量和可恢复性的 AI 自动化生产」。它把生产控制从主 Agent 会话中剥离出来，成为独立的确定性程序与持久化状态层。
+APR 的正式产品定位是**滚动调度 Headless Agent 运行时**：面向「有明确交付物、有依赖、需要长期运行、要求成果质量和可恢复性」的 AI 自动化生产，把生产控制从主 Agent 会话中剥离出来，成为独立的确定性程序与持久化状态层，驱动无界面的 Headless Agent Worker 持续执行并滚动补位。
+
+**术语边界：** 本架构中的“滚动调度”指任务级的滚动摄取/补位（rolling refill）与外部 Supervisor 的多 epoch 接续，不是零停机滚动部署或多机调度；“Headless”指执行后端不依赖交互界面运行（DSHHeadless / Process / Mock），DSH 操作插件 dsh-apr 只是交互入口，不是调度器或执行后端。完整定位见 [product-positioning.md](product-positioning.md)。
 
 **非目标：** 聊天机器人、多 Agent 对话协议、通用可视化工作流编辑器、分布式控制集群、Kubernetes 平台、模型推理服务，或 NETEM 专用题库引擎。APR v0.1 只在本地单机 SQLite 上工作；外部依赖仅 psutil。
 

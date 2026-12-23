@@ -4,7 +4,7 @@
 
 ### 高优先级 / 影响生产可靠性
 1. **Supervisor 强杀后的遗留 Host。** Supervisor 持有 controller.lock，Host 以 --lock-held 运行不自行加锁；Supervisor 被 kill -9 时 OS 锁释放但 Host 可能继续运行，新 Supervisor 可获取锁并启动第二个 Host。租约 fencing 防止过期提交破坏成果一致性，但不能阻止旧 Host 继续占资源/执行无 DB 副作用任务。缓解：外部进程管理器统一回收 Supervisor 进程树；正常 apr stop 安全。修复方向：Host 持有不可继承/可验证的父进程租约或 Supervisor 崩溃时 Host 自动 drain，或 Supervisor 启动前发现并验证遗留 Host。
-2. **无成功真实模型推理与长期验证。** DSH 适配器仅通过 fake CLI 契约测试与真实 CLI 隔离失败探测；未验证真实模型结果质量、真实限流、长上下文、Token 用量和 72h+ 稳定运行。限制：任何真实生产推广前必须做隔离凭据小任务和受控长跑。
+2. **无成功真实模型推理与长期验证（正式产品定位的首要缺口）。** 产品已定位为“滚动调度 Headless Agent 运行时”，但 DSH 适配器仅通过 fake CLI 契约测试与真实 CLI 隔离失败探测；未验证真实模型结果质量、真实限流、长上下文、Token 用量和 72h+ 稳定运行。限制：任何真实生产推广前必须做隔离凭据小任务和受控长跑，不能把 Mock/Process 验证代替 Headless 真实闭环。
 3. **单机 SQLite 单控制者。** 无多主机、无共享存储一致性、无高可用；SQLite/锁只适合同一 runtime_dir/同一 OS 文件系统。若需多机/长等待/高可靠，应选 Temporal 等外层，而不是继续自研分布式协议。
 4. **日志/工作区/CAS 增长治理有限。** 成功工作区默认删除、失败保留 + Supervisor 维护清理过期工作区；但无自动 orphan CAS GC（校验失败/事务回滚产生的未登记 blob 永久保留）、无工作区压缩/配额、无事件表归档。长时间生产需外部周期任务与磁盘阈值告警。
 5. **Supervisor 的强杀/异常退出恢复不完整。** 正常停止/重启与连续失败熔断已验证；强制崩溃/父进程死亡/OS 重启后的锁与遗留进程清理未完全验证（见 1）。
@@ -27,16 +27,16 @@
 18. 真实 Windows/POSIX 信号差异只在本机 Windows 验证；SIGTERM/SIGBREAK 语义在其他平台未测试。
 19. 事件/指标无保留/降采样；metrics_samples 每 interval 一行长期增长；需归档/rollup。
 20. 性能/资源数值只有当前机器、Windows 11、Mock 场景；无标准 microbenchmark 套件与跨机器基线。
-21. 文档/代码一致性靠人工；无 CI（也未替用户创建 git commit）；未来建仓后应加 lint/typecheck/coverage/package smoke。
+21. 文档/代码一致性靠人工；APR 核心仓库尚无 Python CI（仅 dsh-apr 插件仓库有 Node CI）；应补充 lint/typecheck/coverage/package smoke 与文档链接检查。
 22. 少量配置字段（如 host_start_timeout_seconds 已用于无心跳启动宽限、runtime.min_free_disk_mb 已用于补位）已生效；尚无统一 schema 校验错拼写；建议配置 schema 严格校验未知字段。
 
 ## 2. 后续路线图
 
-### Phase 0（立即，发布前门禁）
+### Phase 0 / M1：证明滚动调度 Headless 真实闭环（下一门禁）
 - 用外部进程管理器/系统服务封装 Supervisor，确保 Supervisor 被杀时同时清理 Host 进程组；或实现 Host 自持锁+父租约。添加真实 kill Supervisor 的恢复测试，消除第 1 条。
-- 为 DSH 真实模型小任务提供隔离凭据演练；记录真实 token/错误率/延迟；加入 2-4 小时有限 soak（有界预算）后再逐步扩大到 24-72h。
+- 为 DSHHeadless 真实模型小任务提供隔离凭据演练，跑通真实 result.json / 审核证据 / usage；记录真实 token/错误率/延迟；加入 2-4 小时有限 soak（有界预算）后再逐步扩大到 24-72h。这是正式产品定位的第一验证门禁。
 - 添加 schema migration 框架、配置严格 schema 校验、事件/样本保留/归档与 orphan CAS GC；加 CI 与覆盖率门。
-- 发布前建立全新 git 仓库前审查 LICENSE/NOTICE/third-party；本任务未提交/公开。
+- APR 核心与 dsh-apr 插件已作为 v0.1.0 公共参考实现发布；后续版本继续更新产品定位口径、验证证据与发布说明。
 
 ### Phase 1（性能与生产可运维性）
 - 结果摄取批量/组提交与异步 CAS GC；benchmark 对比 p50/p95 摄取、吞吐与断电/进程崩溃耐久性。

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agent-production-runtime"
 version = "0.1.0"
-description = "APR: a local-first, recoverable production runtime for long-running AI agent workflows"
+description = "APR: a local-first, rolling-scheduled Headless Agent runtime with durable scheduling, versioned artifacts and quality gates"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
@@ -24,4 +24,3 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
-
